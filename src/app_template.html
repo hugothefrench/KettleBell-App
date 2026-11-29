@@ -203,6 +203,21 @@ dialog{background:var(--glass-bg-strong);-webkit-backdrop-filter:var(--glass-blu
 dialog::backdrop{background:rgba(3,6,20,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 /* start screen: two buttons centred, 30px extra side space */
 .modes:not(.picked){min-height:calc(100dvh - 220px - env(safe-area-inset-top));align-content:center;padding:0 30px}
+/* calendar (save to a day + open workout) */
+.cal{display:grid;gap:var(--s-12)}
+.cal-head{display:grid;grid-template-columns:var(--icon-btn) 1fr var(--icon-btn);align-items:center;text-align:center}
+.cal-head b{font:var(--fw-semibold) var(--fs-17) var(--font)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-wd{font:var(--fw-medium) 11px var(--font);color:var(--text-secondary);letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px}
+.day{aspect-ratio:1;max-width:48px;width:100%;margin:0 auto;border:0;border-radius:50%;background:none;color:var(--text);font:var(--fw-medium) var(--fs-15) var(--font);position:relative;cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.day:active:not(:disabled){transform:scale(.92)}
+.day.today{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.day.has::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.day.done::after{background:var(--text-secondary)}
+.day[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 12px var(--accent-glow)}
+.day[aria-pressed="true"]::after{background:var(--accent-ink)}
+.day:disabled{color:var(--text-tertiary);cursor:default}
+.day-blank{aspect-ratio:1}
 /* floating tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:none;border:0;display:flex;justify-content:center;padding:0 var(--gutter) calc(var(--s-16) + env(safe-area-inset-bottom));pointer-events:none}
 nav.tabs .in{pointer-events:auto;display:grid;grid-template-columns:1fr auto;gap:var(--s-12);max-width:520px;width:100%;align-items:center}
@@ -224,6 +239,7 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
     <div class="modes" role="group" aria-label="How do you want to build your workout?">
       <button class="mode" id="m-auto" aria-pressed="false">Auto</button>
       <button class="mode" id="m-builder" aria-pressed="false">Builder</button>
+      <button class="mode" id="m-open" aria-pressed="false">Open workout</button>
     </div>
 
     <div class="stack" id="p-auto" hidden>
@@ -233,6 +249,16 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
         <span aria-hidden="true"></span>
       </header>
       <div class="segs" id="focus" role="group" aria-label="Workout focus"></div>
+    </div>
+
+    <div class="stack" id="p-open" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="o-back" aria-label="Back to Auto or Builder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <h1 class="bar-title">Planned workouts</h1>
+        <span aria-hidden="true"></span>
+      </header>
+      <div class="card"><div class="cal" id="o-cal"></div></div>
+      <div class="card" id="o-day" aria-live="polite"></div>
     </div>
 
     <div class="stack" id="p-builder" hidden>
@@ -259,6 +285,7 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
         <ol class="wk" id="w-list"></ol>
         <div><p class="small muted" style="margin-bottom:6px">Muscles this round hits</p><div class="bars" id="w-bars"></div></div>
         <button class="btn big" id="go">Start this workout</button>
+        <button class="btn big ghost" id="save-plan">Save this workout</button>
       </div>
       <details class="card">
         <summary>Settings · <span id="b-summary"></span></summary>
@@ -365,6 +392,14 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
       <button class="btn ghost stepbtn" id="r-inc" aria-label="One rep more">+</button>
     </div>
     <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" id="r-cancel">Cancel</button><button class="btn sm" id="r-ok">Save</button></div>
+  </div>
+</dialog>
+<dialog id="pdlg" aria-labelledby="p-title">
+  <div style="display:grid;gap:14px">
+    <div><h2 id="p-title">Save to a day</h2><p class="small muted" id="p-sub"></p></div>
+    <div class="cal" id="p-cal"></div>
+    <p class="small muted" id="p-note" style="margin:0;min-height:1.4em"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" id="p-cancel">Cancel</button><button class="btn sm" id="p-ok" disabled>Save</button></div>
   </div>
 </dialog>
 <dialog id="dlg"><div id="dlg-body"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost sm" id="dlg-close">Close</button></div></dialog>
@@ -853,7 +888,7 @@ function renderLog(){
 // ---------- log backup ----------
 $('#log-export').addEventListener('click', () => {
   const h = store.get('history', []);
-  const blob = new Blob([JSON.stringify({ app: 'one-bell-amrap', version: 1, exported: new Date().toISOString(), history: h }, null, 1)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'one-bell-amrap', version: 1, exported: new Date().toISOString(), history: h, plan: getPlan() }, null, 1)], { type: 'application/json' });
   const name = `one-bell-log-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([blob], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -873,19 +908,110 @@ $('#log-import').addEventListener('change', async e => {
     const h = store.get('history', []), have = new Set(h.map(x => x.ts));
     const add = incoming.filter(x => x && x.ts && !have.has(x.ts));
     store.set('history', h.concat(add).sort((x, y) => x.ts - y.ts));
+    if (j.plan && typeof j.plan === 'object') store.set('plan', Object.assign({}, j.plan, getPlan())); // keep this phone's plan where both have a day
     $('#log-msg').textContent = `Imported ${add.length} new session${add.length === 1 ? '' : 's'} (${incoming.length - add.length} already here).`;
     renderLog();
   } catch (err) { $('#log-msg').textContent = 'That file is not a log export from this app.'; }
   e.target.value = '';
 });
 
+
+// ---------- planner ----------
+const dKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const keyDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const niceDay = k => keyDate(k).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const todayKey = () => dKey(new Date());
+const getPlan = () => store.get('plan', {});
+const loggedDays = () => new Set(store.get('history', []).map(e => dKey(new Date(e.ts))));
+// cal = { y, m, sel }; opts = { noPast, onPick }
+function renderCal(el, cal, opts){
+  const plan = getPlan(), done = loggedDays(), tk = todayKey();
+  const first = new Date(cal.y, cal.m, 1), days = new Date(cal.y, cal.m + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7; // weeks start on Monday
+  const wd = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(x => `<div class="cal-wd">${x}</div>`).join('');
+  let cells = '<div class="day-blank"></div>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const k = dKey(new Date(cal.y, cal.m, d)), past = k < tk;
+    const cls = ['day', k === tk ? 'today' : '', plan[k] ? (past && done.has(k) ? 'has done' : 'has') : ''].join(' ');
+    const lbl = keyDate(k).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + (plan[k] ? ', workout planned' : '');
+    cells += `<button class="${cls}" data-day="${k}" aria-pressed="${cal.sel === k}" aria-label="${lbl}"${opts.noPast && past ? ' disabled' : ''}>${d}</button>`;
+  }
+  const title = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  el.innerHTML = `<div class="cal-head">
+      <button class="icon-btn" data-nav="-1" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <b>${title}</b>
+      <button class="icon-btn" data-nav="1" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div><div class="cal-grid">${wd}${cells}</div>`;
+  el.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+    const n = new Date(cal.y, cal.m + +b.dataset.nav, 1); cal.y = n.getFullYear(); cal.m = n.getMonth(); renderCal(el, cal, opts);
+  }));
+  el.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { cal.sel = b.dataset.day; renderCal(el, cal, opts); opts.onPick(cal.sel); }));
+}
+const calFor = k => { const d = keyDate(k); return { y: d.getFullYear(), m: d.getMonth(), sel: k }; };
+
+// save this workout -> pick a day
+let pCal = null;
+function openPlanSave(){
+  pCal = calFor(todayKey()); pCal.sel = null;
+  $('#p-sub').textContent = `${current.title} · ${current.items.length} moves · ${current.minutes} min`;
+  $('#p-note').textContent = 'Pick a day.'; $('#p-ok').disabled = true;
+  renderCal($('#p-cal'), pCal, { noPast: true, onPick: planPicked });
+  try { $('#pdlg').showModal(); } catch(e) { $('#pdlg').setAttribute('open', ''); }
+}
+function planPicked(k){
+  const had = getPlan()[k];
+  $('#p-note').textContent = had ? `Replaces “${had.title}” already planned for ${niceDay(k)}.` : `Save for ${niceDay(k)}.`;
+  $('#p-ok').disabled = false;
+}
+function closePlanSave(){ try { $('#pdlg').close(); } catch(e) { $('#pdlg').removeAttribute('open'); } }
+$('#save-plan').addEventListener('click', openPlanSave);
+$('#p-cancel').addEventListener('click', closePlanSave);
+$('#p-ok').addEventListener('click', () => {
+  const k = pCal.sel; if (!k) return;
+  const plan = getPlan();
+  plan[k] = { title: current.title, items: current.items.slice(), minutes: current.minutes, kg: S.kg, saved: Date.now() };
+  store.set('plan', plan); closePlanSave();
+  const b = $('#save-plan'); b.textContent = `Saved for ${niceDay(k)} ✓`;
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Save this workout'; }, 2500);
+});
+
+// open workout -> pick a day -> start it
+let oCal = null;
+function openPlanner(){
+  const plan = getPlan(), tk = todayKey();
+  const next = Object.keys(plan).filter(k => k >= tk).sort()[0];
+  oCal = calFor(plan[tk] ? tk : next || tk);
+  renderCal($('#o-cal'), oCal, { onPick: renderPlanDay });
+  renderPlanDay(oCal.sel);
+}
+function renderPlanDay(k){
+  const w = getPlan()[k], el = $('#o-day');
+  if (!w) {
+    el.innerHTML = `<div><h2>${niceDay(k)}</h2><p class="muted small">Nothing planned for this day. Build a workout with Auto or Builder, then tap “Save this workout”.</p></div>
+      <button class="btn big ghost" id="o-build">Build a workout</button>`;
+    $('#o-build').addEventListener('click', goBack);
+    return;
+  }
+  el.innerHTML = `<div><h2>${esc(w.title)}</h2><p class="muted small">${niceDay(k)} · ${w.items.length} moves · ${w.minutes} min AMRAP · ${w.kg} kg</p></div>
+    <ol class="wk">${w.items.map((it, i) => itemRow(it, i, false, null)).join('')}</ol>
+    <button class="btn big" id="o-start">Start this workout</button>
+    <button class="btn big ghost" id="o-del">Remove from ${niceDay(k)}</button>`;
+  bindMoveLinks(el);
+  $('#o-start').addEventListener('click', () => loadTimer({ title: w.title, items: w.items, minutes: w.minutes, kg: w.kg }));
+  $('#o-del').addEventListener('click', () => {
+    const plan = getPlan(); delete plan[k]; store.set('plan', plan);
+    renderCal($('#o-cal'), oCal, { onPick: renderPlanDay }); renderPlanDay(k);
+  });
+}
+
 // ---------- controls ----------
 function setMode(m){
   MODE = m;
-  $('#m-auto').setAttribute('aria-pressed', m === 'auto'); $('#m-builder').setAttribute('aria-pressed', m === 'builder');
+  $('#m-auto').setAttribute('aria-pressed', m === 'auto'); $('#m-builder').setAttribute('aria-pressed', m === 'builder'); $('#m-open').setAttribute('aria-pressed', m === 'open');
   document.querySelector('.modes').classList.add('picked');
   document.querySelector('.modes').hidden = true;
-  $('#p-auto').hidden = m !== 'auto'; $('#p-builder').hidden = m !== 'builder';
+  $('#p-auto').hidden = m !== 'auto'; $('#p-builder').hidden = m !== 'builder'; $('#p-open').hidden = m !== 'open';
+  if (m === 'open') { MODE = null; $('#p-result').hidden = true; openPlanner(); return; }
   refresh();
 }
 function refresh(){
@@ -899,6 +1025,7 @@ function paintFocus(){
 }
 $('#m-auto').addEventListener('click', () => setMode('auto'));
 $('#m-builder').addEventListener('click', () => setMode('builder'));
+$('#m-open').addEventListener('click', () => setMode('open'));
 $('#o-kneel').checked = S.kneeling;
 $('#o-kneel').addEventListener('change', e => { S.kneeling = e.target.checked; saveOpts(); refresh(); });
 paintFocus();
@@ -913,10 +1040,12 @@ const goBack = () => {
   MODE = null; built = false;
   const md = document.querySelector('.modes'); md.hidden = false; md.classList.remove('picked');
   $('#m-auto').setAttribute('aria-pressed', false); $('#m-builder').setAttribute('aria-pressed', false);
-  $('#p-auto').hidden = true; $('#p-builder').hidden = true; $('#p-result').hidden = true;
+  $('#p-auto').hidden = true; $('#p-builder').hidden = true; $('#p-open').hidden = true; $('#p-result').hidden = true;
+  $('#m-open').setAttribute('aria-pressed', false);
 };
 $('#b-back').addEventListener('click', goBack);
 $('#a-back').addEventListener('click', goBack);
+$('#o-back').addEventListener('click', goBack);
 $('#regen').addEventListener('click', refresh);
 $('#go').addEventListener('click', () => loadTimer({ title: current.title, items: current.items, minutes: current.minutes, kg: S.kg }));
 $('#dlg-close').addEventListener('click', () => { try { $('#dlg').close(); } catch(e) { $('#dlg').removeAttribute('open'); } });
