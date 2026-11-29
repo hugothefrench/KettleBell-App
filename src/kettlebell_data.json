@@ -3889,61 +3889,6 @@
    }
   },
   {
-   "id": "switch_grip_curl",
-   "name": "Switch-Grip Curl",
-   "aliases": [
-    "Explosive Switch-Grip Curl"
-   ],
-   "pattern": "arms",
-   "primary": [
-    "biceps",
-    "forearms"
-   ],
-   "secondary": [],
-   "side": "alt",
-   "mode": "ballistic",
-   "level": 2,
-   "grip": 2,
-   "reps": 10,
-   "unit": "total",
-   "kneel_ok": true,
-   "cue": "Curl explosively; at the top let go, re-grab the bell and curl back down.",
-   "verify": false,
-   "docs": {
-    "setup": "Stand tall, holding the bell by the handle in one or both hands, arms long.",
-    "steps": [
-     "Curl the bell up explosively.",
-     "At the top, let go for a split second and re-grab it.",
-     "Lower it slowly with control and repeat."
-    ],
-    "cues": [
-     "Elbows pinned to your sides.",
-     "Eyes on the handle during the release.",
-     "Start light until the catch feels safe.",
-     "Slow on the way down."
-    ],
-    "mistakes": [
-     "Throwing the bell too high.",
-     "Swinging the hips to get it up."
-    ],
-    "status": "ok"
-   },
-   "primary_detail": [
-    "biceps",
-    "forearms"
-   ],
-   "secondary_detail": [],
-   "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Switch-Grip+Curl+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Switch-Grip+Curl+exercise+form"
-   },
-   "illustration": {
-    "status": "todo",
-    "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell switch-grip curl: show start and end positions side by side with a motion arrow. Curl explosively; at the top let go, re-grab the bell and curl back down."
-   }
-  },
-  {
    "id": "tricep_extension",
    "name": "Tricep Extension",
    "aliases": [
@@ -6912,7 +6857,7 @@
    },
    "bell_kg": 16,
    "rounds_done": 7,
-   "note": null,
+   "note": "Original included 10 Explosive Switch-Grip Curls (removed from the library)",
    "finisher": null,
    "items": [
     {
@@ -6937,17 +6882,6 @@
      "steps": [
       {
        "move": "pullover",
-       "mods": []
-      }
-     ]
-    },
-    {
-     "reps": 10,
-     "reps_max": null,
-     "unit": "total",
-     "steps": [
-      {
-       "move": "switch_grip_curl",
        "mods": []
       }
      ]

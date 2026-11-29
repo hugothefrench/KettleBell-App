@@ -1,5 +1,5 @@
 # Corrections from Hugo's own descriptions of the Instagram moves (30 Oct 2026).
-REMOVE = {"jackknife_bu_press", "over_the_shoulder", "body_rotation", "corkscrew", "hip_sweep"}
+REMOVE = {"jackknife_bu_press", "over_the_shoulder", "body_rotation", "corkscrew", "hip_sweep", "switch_grip_curl"}
 
 PATCH = {
  "atlas_swing": dict(primary=["glutes","hamstrings","obliques"], secondary=["quads","shoulders","forearms"], side="alt",
