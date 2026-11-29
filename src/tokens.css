@@ -9,6 +9,15 @@
   --surface:#2A2C33;               /* cards, sheets */
   --surface-raised:#353842;        /* chips, buttons, inputs sitting on cards */
   --surface-glass:rgba(34,36,44,0.72); /* cards and chips over the background image (with blur) */
+  /* ---- Glass (frosted layers over the background image) ---- */
+  --glass-bg:rgba(30,33,48,0.42);          /* top-level boxes and buttons, blurred */
+  --glass-bg-strong:rgba(24,26,38,0.72);   /* pop-up windows, so text behind doesn't compete */
+  --glass-inner:rgba(255,255,255,0.06);    /* boxes inside a glass box (no second blur) */
+  --glass-inner-active:rgba(255,255,255,0.14);
+  --glass-border:rgba(255,255,255,0.12);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.10);
+  --glass-blur:blur(22px) saturate(150%);
+  --bg-deep:#050A22;                       /* darkest tone of the image; fills any edge the image misses */
   --bg-overlay:linear-gradient(180deg, rgba(8,10,24,0.45) 0%, rgba(8,10,24,0.25) 40%, rgba(8,10,24,0.35) 100%); /* keeps text readable on the photo */
   --surface-pressed:#3E414C;       /* pressed state: one step lighter */
   --border:rgba(255,255,255,0.06); /* hairline dividers and card edges */

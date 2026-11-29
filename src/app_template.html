@@ -182,10 +182,25 @@ dialog.sheet[open]{animation:sheet-up 260ms var(--ease)}
 .pill.cat[data-cat="pull"]{color:var(--cat-pull)} .pill.cat[data-cat="arms"]{color:var(--cat-arms)} .pill.cat[data-cat="core"]{color:var(--cat-core)}
 .opt .pill.cat{background:var(--surface)}
 /* background image + glass layers */
-.bgimg{position:fixed;inset:0;z-index:-1;background:var(--bg-overlay),url("__BG__") center top / cover no-repeat,var(--bg)}
-.card,.mode,.seg,.icon-btn{background:var(--surface-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.seg[aria-pressed="true"]{background:var(--surface-raised)}
-.mode[aria-pressed="true"]{background:var(--surface-raised)}
+html{background:var(--bg-deep)}
+body{background:transparent}
+.bgimg{position:fixed;left:0;right:0;top:calc(-1 * env(safe-area-inset-top));bottom:calc(-1 * env(safe-area-inset-bottom));min-height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom));z-index:-1;background:var(--bg-overlay),url("__BG__") center top / cover no-repeat,var(--bg-deep)}
+/* glass: top-level layers blur what's behind them */
+.card,.mode,.seg,.icon-btn,nav.tabs .pillbar,nav.tabs a.plus:not([aria-current="page"]),.btn.ghost,.sel-pill{
+  background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-highlight)}
+.seg[aria-pressed="true"],.mode[aria-pressed="true"]{background:var(--glass-inner-active);border-color:rgba(255,255,255,.22)}
+/* glass inside glass: tinted only, no second blur */
+.card .sel-pill,.card .btn.ghost,ol.wk li,.opt,.swap,.repsbtn,.pill,select,input[type=number],input[type=search],.card input:not([type]){
+  background:var(--glass-inner);border:1px solid var(--glass-border);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.repsbtn,.pill{border-color:transparent}
+.opt[aria-checked="true"]{background:var(--glass-inner-active);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pill.cat{background:var(--glass-inner)}
+/* pop-ups: stronger frosted glass */
+dialog{background:var(--glass-bg-strong);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-highlight);border-radius:var(--r-card);color:var(--text)}
+dialog::backdrop{background:rgba(3,6,20,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* start screen: two buttons centred, 30px extra side space */
+.modes:not(.picked){min-height:calc(100dvh - 220px - env(safe-area-inset-top));align-content:center;padding:0 30px}
 /* floating tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:none;border:0;display:flex;justify-content:center;padding:0 var(--gutter) calc(var(--s-16) + env(safe-area-inset-bottom));pointer-events:none}
 nav.tabs .in{pointer-events:auto;display:grid;grid-template-columns:1fr auto;gap:var(--s-12);max-width:520px;width:100%;align-items:center}
