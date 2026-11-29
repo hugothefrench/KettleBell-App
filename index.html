@@ -45,6 +45,13 @@
   --danger:#F2683C;
   --info:#B8A9F5;
 
+  /* ---- Colour: movement families (tags only; green stays reserved for actions/selection) ---- */
+  --cat-lower:#F5A524;             /* hinge, squat, lunge */
+  --cat-push:#5BB8F5;              /* overhead push, chest push */
+  --cat-pull:#B8A9F5;              /* pull */
+  --cat-arms:#F28AC0;              /* arms */
+  --cat-core:#F58C6C;              /* rotation, core, flow, carry, get-up */
+
   /* ---- Colour: body map ---- */
   --map-body:#202127;              /* silhouette */
   --map-muscle:#3A3C44;            /* unselected muscle */
@@ -179,7 +186,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}
 /* ===================== v2 components (tokens only) ===================== */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--gutter);display:grid;gap:var(--s-16)}
 .stack{display:grid;gap:var(--s-16)}
-.bar{display:grid;grid-template-columns:var(--icon-btn) 1fr var(--icon-btn);align-items:center;gap:var(--s-8)}
+.topbar{display:grid;grid-template-columns:var(--icon-btn) 1fr var(--icon-btn);align-items:center;gap:var(--s-8)}
 .bar-title{font:var(--fw-semibold) var(--fs-17)/1.2 var(--font);text-align:center;margin:0;letter-spacing:0}
 .icon-btn{width:var(--icon-btn);height:var(--icon-btn);border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
 .icon-btn svg,.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -234,6 +241,12 @@ dialog.sheet[open]{animation:sheet-up 260ms var(--ease)}
 .opt .pill{background:var(--surface);color:var(--text-secondary)}
 .opt-reps{font:var(--fw-semibold) var(--fs-22) var(--font);font-variant-numeric:tabular-nums}
 .seg:disabled{color:var(--text-tertiary);cursor:default}
+/* movement-family tags */
+.pill.cat{display:inline-flex;align-items:center;gap:6px;background:var(--surface-raised);color:var(--text)}
+.pill.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.cat[data-cat="lower"]{color:var(--cat-lower)} .pill.cat[data-cat="push"]{color:var(--cat-push)}
+.pill.cat[data-cat="pull"]{color:var(--cat-pull)} .pill.cat[data-cat="arms"]{color:var(--cat-arms)} .pill.cat[data-cat="core"]{color:var(--cat-core)}
+.opt .pill.cat{background:var(--surface)}
 /* floating tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:none;border:0;display:flex;justify-content:center;padding:0 var(--gutter) calc(var(--s-16) + env(safe-area-inset-bottom));pointer-events:none}
 nav.tabs .in{pointer-events:auto;display:grid;grid-template-columns:1fr auto;gap:var(--s-12);max-width:520px;width:100%;align-items:center}
@@ -255,14 +268,17 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
       <button class="mode" id="m-builder" aria-pressed="false">Builder</button>
     </div>
 
-    <div class="card" id="p-auto" hidden>
-      <label for="o-focus"><h3>Where should it focus?</h3></label>
-      <input type="range" id="o-focus" min="0" max="2" step="1" value="1" aria-valuetext="Full body">
-      <div class="ticks" aria-hidden="true"><span data-i="0">Upper body</span><span data-i="1">Full body</span><span data-i="2">Lower body</span></div>
+    <div class="stack" id="p-auto" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="a-back" aria-label="Back to Auto or Builder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <h1 class="bar-title">Auto workout</h1>
+        <span aria-hidden="true"></span>
+      </header>
+      <div class="segs" id="focus" role="group" aria-label="Workout focus"></div>
     </div>
 
     <div class="stack" id="p-builder" hidden>
-      <header class="bar">
+      <header class="topbar">
         <button class="icon-btn" id="b-back" aria-label="Back to Auto or Builder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
         <h1 class="bar-title">Target muscles</h1>
         <button class="icon-btn" id="clear-m" aria-label="Clear selected muscles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -273,7 +289,6 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
         <div class="row between"><span class="label">Selected muscles</span><span class="label count-badge" id="sel-count"></span></div>
         <div class="sel-row" id="sel-pills"></div>
       </div>
-      <button class="btn-primary" id="b-build" disabled>Build workout</button>
     </div>
 
     <div id="p-result" hidden style="display:grid;gap:16px">
@@ -408,6 +423,8 @@ const store = {
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ---------- helpers ----------
+const CAT = { hinge: 'lower', squat: 'lower', lunge: 'lower', push_v: 'push', push_h: 'push', pull: 'pull', arms: 'arms', rotation: 'core', core: 'core', flow: 'core', carry: 'core', getup: 'core' };
+const patPill = p => `<span class="pill cat" data-cat="${CAT[p]}">${D.patterns[p].label}</span>`;
 const FLOOR = new Set(['floor_press','side_to_side_chest_press','reverse_grip_chest_press','seated_chest_press','pullover','iron_trident','pushup','kb_pushup','crush_grip_pushup','offset_pushup','pushup_pull_through','renegade_row','plank_row','sit_up','leg_raise','knee_tuck','dead_bug','plank_pull_through','russian_twist','glute_bridge','turkish_get_up']);
 const POST = new Set(['plus_rotation','to_hips']);
 function stepName(st){
@@ -471,7 +488,7 @@ const POOL = [];
 
 // ---------- state ----------
 const S = Object.assign({ targets: [], theme: 'full', moves: 5, minutes: 30, level: 2, kg: 16, combos: true, kneeling: false }, store.get('opts', {}));
-if (!['upper','full','lower'].includes(S.theme)) S.theme = 'full';
+if (!['upper','full','lower','core'].includes(S.theme)) S.theme = 'full';
 let MODE = null; const NONE = new Set();
 const TG = () => MODE === 'builder' ? S.targets : NONE;
 const TH = () => MODE === 'auto' ? S.theme : 'full';
@@ -479,8 +496,8 @@ S.targets = new Set(); // builder starts with a blank body map each visit
 let current = null;   // {title, items, minutes, kg}
 let timerW = store.get('current', null);
 
-const THEMES = { upper: 'Upper body', full: 'Full body', lower: 'Lower body' };
-const FOCUS = ['upper', 'full', 'lower'];
+const THEMES = { full: 'Full body', upper: 'Upper body', lower: 'Lower body', core: 'Core' };
+const FOCUS = ['full', 'upper', 'lower', 'core'];
 
 function lastGripHeavy(){
   const h = store.get('history', []);
@@ -496,12 +513,13 @@ function fits(c, picks, gripCap){
   const used = new Set(picks.flatMap(p => p.it.steps.map(s => s.move)));
   if (c.it.steps.some(s => used.has(s.move))) return false;
   if (TH() === 'upper' && i.regions.has('lower')) return false;
+  if (TH() === 'core' && !i.regions.has('core')) return false;
   if (TH() === 'lower' && !i.regions.has('lower') && !(i.regions.has('core') && picks.filter(p => !p.info.regions.has('lower')).length < 1)) return false;
   if (S.kneeling && !i.kneel) return false;
   const narrow = TG().size && TG().size <= 3;
   const pc = {}; picks.concat([c]).forEach(p => p.info.pats.forEach(x => pc[x] = (pc[x] || 0) + 1));
   for (const [p, n] of Object.entries(pc)) {
-    const cap = (narrow && ['arms','rotation','flow','pull','push_h','push_v'].includes(p)) || S.kneeling ? 3 : 2;
+    const cap = (narrow && ['arms','rotation','flow','pull','push_h','push_v'].includes(p)) || S.kneeling || TH() === 'core' ? 3 : 2;
     if (n > cap) return false;
   }
   const grip = picks.reduce((a, p) => a + p.info.grip, 0) + i.grip;
@@ -591,7 +609,7 @@ function renderSwap(){
   swapState.opts = opts; swapState.shown.push(...opts.map(o => o.info.key));
   $('#s-title').textContent = 'Swap ' + cur.it.steps.map(stepName).join(' → ');
   $('#s-list').innerHTML = opts.length ? opts.map((c, k) => {
-    const pats = c.info.pats.filter((v, n, a) => a.indexOf(v) === n).map(p => `<span class="pill">${D.patterns[p].label}</span>`).join('') + (c.combo ? '<span class="pill hot">Chain</span>' : '');
+    const pats = c.info.pats.filter((v, n, a) => a.indexOf(v) === n).map(patPill).join('') + (c.combo ? '<span class="pill hot">Chain</span>' : '');
     return `<li><button class="opt" data-opt="${k}" role="radio" aria-checked="false">
       <span class="opt-main"><span class="opt-name">${esc(c.it.steps.map(stepName).join(' → '))}</span>
       <span class="opt-mus">${[...c.info.prim].map(m => D.muscles[m]).join(' · ')}</span><span class="tags">${pats}</span></span>
@@ -686,8 +704,6 @@ function paintMap(){
     : '<p class="empty">Tap a muscle on the body, or pick a group above.</p>';
   $('#sel-pills').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => toggleM(b.dataset.m)));
   $('#clear-m').disabled = !n;
-  $('#b-build').disabled = !n;
-  $('#b-build').textContent = built && n ? 'Rebuild workout' : 'Build workout';
 }
 function toggleM(m){ S.targets.has(m) ? S.targets.delete(m) : S.targets.add(m); built = false; saveOpts(); refresh(); }
 function saveOpts(){ store.set('opts', Object.assign({}, S, { targets: [...S.targets] })); }
@@ -696,7 +712,7 @@ function saveOpts(){ store.set('opts', Object.assign({}, S, { targets: [...S.tar
 function itemRow(it, idx, withSwap, ctx){
   const steps = it.steps.map(s => `<button class="linkish mvname" data-mv="${s.move}">${esc(stepName(s))}</button>`).join(' <span class="muted">→</span> ');
   const info = itemInfo(it);
-  const tags = info.pats.filter((v, k, a) => a.indexOf(v) === k).map(p => `<span class="pill">${D.patterns[p].label}</span>`).join('') +
+  const tags = info.pats.filter((v, k, a) => a.indexOf(v) === k).map(patPill).join('') +
     (it.steps.length > 1 ? '<span class="pill hot">Chain</span>' : '') + (info.grip >= 2 ? '<span class="pill">Grip</span>' : '');
   const bonus = it.bonus ? ` <span class="muted small">+${it.bonus.reps} extra</span>` : '';
   return `<li><span class="num">${idx + 1}</span><div><div>${steps}${bonus}</div><div class="tags">${tags}</div></div>
@@ -733,7 +749,7 @@ function showMove(id){
   const m = MV[id];
   $('#dlg-body').innerHTML = `<div style="display:grid;gap:10px">
     <h2>${esc(m.name)}</h2>${illus(m)}
-    <div class="tags"><span class="pill">${D.patterns[m.pattern].label}</span><span class="pill">${m.mode}</span><span class="pill">${m.side === 'uni' ? 'one side' : m.side === 'alt' ? 'alternating' : 'both sides'}</span>${m.docs.status === 'confirm' ? '<span class="pill warn">Needs confirming</span>' : ''}</div>
+    <div class="tags">${patPill(m.pattern)}<span class="pill">${m.mode}</span><span class="pill">${m.side === 'uni' ? 'one side' : m.side === 'alt' ? 'alternating' : 'both sides'}</span>${m.docs.status === 'confirm' ? '<span class="pill warn">Needs confirming</span>' : ''}</div>
     ${m.docs.status === 'confirm' ? '<p class="note">Draft: this is a creator-named move. The description still needs confirming against the original video.</p>' : ''}
     <div><h3>Setup</h3><p>${esc(m.docs.setup)}</p></div>
     <div><h3>How to do it</h3><ol style="margin:4px 0 0;padding-left:20px">${m.docs.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -828,7 +844,7 @@ function renderLib(){
   $('#lib-count').textContent = `${list.length} of ${D.movements.length} movements · tap one for how-to and muscles`;
   $('#lib').innerHTML = list.map(m => `<div class="card mv"><div style="display:grid;gap:6px">
       <div class="row between"><button class="linkish mvname" data-mv="${m.id}">${esc(m.name)}</button><span class="dots" title="Difficulty ${m.level} of 3">${'●'.repeat(m.level)}<span class="muted">${'●'.repeat(3 - m.level)}</span></span></div>
-      <div class="tags"><span class="pill">${D.patterns[m.pattern].label}</span>${m.primary.map(x => `<span class="pill hot">${D.muscles[x]}</span>`).join('')}${m.docs.status === 'confirm' ? '<span class="pill warn">needs confirming</span>' : ''}</div>
+      <div class="tags">${patPill(m.pattern)}${m.primary.map(x => `<span class="pill hot">${D.muscles[x]}</span>`).join('')}${m.docs.status === 'confirm' ? '<span class="pill warn">needs confirming</span>' : ''}</div>
       <p class="small muted">${esc(m.cue)}</p>
       ${usedIn[m.id] ? `<p class="small muted">In ${usedIn[m.id]} sample workout${usedIn[m.id] > 1 ? 's' : ''}</p>` : ''}
       ${illus(m)}
@@ -905,23 +921,21 @@ function setMode(m){
   MODE = m;
   $('#m-auto').setAttribute('aria-pressed', m === 'auto'); $('#m-builder').setAttribute('aria-pressed', m === 'builder');
   document.querySelector('.modes').classList.add('picked');
-  document.querySelector('.modes').hidden = m === 'builder';
+  document.querySelector('.modes').hidden = true;
   $('#p-auto').hidden = m !== 'auto'; $('#p-builder').hidden = m !== 'builder';
   refresh();
 }
 function refresh(){
-  const ready = MODE === 'auto' || (MODE === 'builder' && built && S.targets.size > 0);
+  const ready = MODE === 'auto' || (MODE === 'builder' && S.targets.size > 0);
   $('#p-result').hidden = !ready;
   if (ready) generate(); else paintMap();
 }
 function paintFocus(){
-  const i = FOCUS.indexOf(S.theme); $('#o-focus').value = i;
-  $('#o-focus').setAttribute('aria-valuetext', THEMES[S.theme]);
-  document.querySelectorAll('.ticks span').forEach(s => s.classList.toggle('on', +s.dataset.i === i));
+  $('#focus').innerHTML = FOCUS.map(k => `<button class="seg" data-focus="${k}" aria-pressed="${S.theme === k}"><span class="dot"></span>${THEMES[k]}</button>`).join('');
+  $('#focus').querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.focus; saveOpts(); paintFocus(); refresh(); }));
 }
 $('#m-auto').addEventListener('click', () => setMode('auto'));
 $('#m-builder').addEventListener('click', () => setMode('builder'));
-$('#o-focus').addEventListener('input', e => { S.theme = FOCUS[+e.target.value]; paintFocus(); saveOpts(); refresh(); });
 $('#o-kneel').checked = S.kneeling;
 $('#o-kneel').addEventListener('change', e => { S.kneeling = e.target.checked; saveOpts(); refresh(); });
 paintFocus();
@@ -932,13 +946,14 @@ $('#o-level').addEventListener('change', e => { S.level = +e.target.value; saveO
 $('#o-kg').addEventListener('change', e => { S.kg = +e.target.value || 16; saveOpts(); if (current) { current.kg = S.kg; renderResult(); } });
 $('#o-combo').addEventListener('change', e => { S.combos = e.target.checked; saveOpts(); refresh(); });
 $('#clear-m').addEventListener('click', () => { S.targets.clear(); built = false; saveOpts(); refresh(); });
-$('#b-build').addEventListener('click', () => { built = true; refresh(); paintMap(); $('#p-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
-$('#b-back').addEventListener('click', () => {
+const goBack = () => {
   MODE = null; built = false;
   const md = document.querySelector('.modes'); md.hidden = false; md.classList.remove('picked');
   $('#m-auto').setAttribute('aria-pressed', false); $('#m-builder').setAttribute('aria-pressed', false);
   $('#p-auto').hidden = true; $('#p-builder').hidden = true; $('#p-result').hidden = true;
-});
+};
+$('#b-back').addEventListener('click', goBack);
+$('#a-back').addEventListener('click', goBack);
 $('#regen').addEventListener('click', refresh);
 $('#go').addEventListener('click', () => loadTimer({ title: current.title, items: current.items, minutes: current.minutes, kg: S.kg }));
 $('#dlg-close').addEventListener('click', () => { try { $('#dlg').close(); } catch(e) { $('#dlg').removeAttribute('open'); } });

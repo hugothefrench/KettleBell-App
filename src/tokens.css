@@ -27,6 +27,13 @@
   --danger:#F2683C;
   --info:#B8A9F5;
 
+  /* ---- Colour: movement families (tags only; green stays reserved for actions/selection) ---- */
+  --cat-lower:#F5A524;             /* hinge, squat, lunge */
+  --cat-push:#5BB8F5;              /* overhead push, chest push */
+  --cat-pull:#B8A9F5;              /* pull */
+  --cat-arms:#F28AC0;              /* arms */
+  --cat-core:#F58C6C;              /* rotation, core, flow, carry, get-up */
+
   /* ---- Colour: body map ---- */
   --map-body:#202127;              /* silhouette */
   --map-muscle:#3A3C44;            /* unselected muscle */
