@@ -181,6 +181,11 @@ dialog.sheet[open]{animation:sheet-up 260ms var(--ease)}
 .pill.cat[data-cat="lower"]{color:var(--cat-lower)} .pill.cat[data-cat="push"]{color:var(--cat-push)}
 .pill.cat[data-cat="pull"]{color:var(--cat-pull)} .pill.cat[data-cat="arms"]{color:var(--cat-arms)} .pill.cat[data-cat="core"]{color:var(--cat-core)}
 .opt .pill.cat{background:var(--surface)}
+/* background image + glass layers */
+.bgimg{position:fixed;inset:0;z-index:-1;background:var(--bg-overlay),url("__BG__") center top / cover no-repeat,var(--bg)}
+.card,.mode,.seg,.icon-btn{background:var(--surface-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg[aria-pressed="true"]{background:var(--surface-raised)}
+.mode[aria-pressed="true"]{background:var(--surface-raised)}
 /* floating tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:none;border:0;display:flex;justify-content:center;padding:0 var(--gutter) calc(var(--s-16) + env(safe-area-inset-bottom));pointer-events:none}
 nav.tabs .in{pointer-events:auto;display:grid;grid-template-columns:1fr auto;gap:var(--s-12);max-width:520px;width:100%;align-items:center}
@@ -194,6 +199,7 @@ nav.tabs a.plus[aria-current="page"]{background:var(--accent);color:var(--accent
 </style>
 </head>
 <body>
+<div class="bgimg" aria-hidden="true"></div>
 <main>
   <!-- BUILD -->
   <section class="view" id="v-build" aria-label="Build a workout">

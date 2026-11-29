@@ -8,6 +8,8 @@
   --bg:#1B1C20;                    /* app background, charcoal (not pure black) */
   --surface:#2A2C33;               /* cards, sheets */
   --surface-raised:#353842;        /* chips, buttons, inputs sitting on cards */
+  --surface-glass:rgba(34,36,44,0.72); /* cards and chips over the background image (with blur) */
+  --bg-overlay:linear-gradient(180deg, rgba(8,10,24,0.45) 0%, rgba(8,10,24,0.25) 40%, rgba(8,10,24,0.35) 100%); /* keeps text readable on the photo */
   --surface-pressed:#3E414C;       /* pressed state: one step lighter */
   --border:rgba(255,255,255,0.06); /* hairline dividers and card edges */
 
