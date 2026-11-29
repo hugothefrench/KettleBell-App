@@ -8,7 +8,7 @@ MUSCLES = {
     "forearms": "Forearms & grip", "abs": "Abs", "obliques": "Obliques",
     "upper_back": "Upper back & traps", "lats": "Lats", "lower_back": "Lower back",
     "glutes": "Glutes", "quads": "Quads", "hamstrings": "Hamstrings",
-    "adductors": "Inner thighs", "calves": "Calves",
+    "adductors": "Inner thighs", "calves": "Calves", "hip_flexors": "Hip flexors",
 }
 
 PATTERNS = {
@@ -28,7 +28,7 @@ M = [
  ("swing","Two-Hand Swing",["Kettlebell Swing","Swing","Russian Swing"],"hinge",["glutes","hamstrings"],["lower_back","lats","abs","forearms"],"bi","ballistic",1,2,15,"total",False,"Hike the bell back between your thighs, snap the hips forward and let it float to chest height. Arms are just ropes.",False),
  ("swing_1a","One-Arm Swing",["Single-Arm Swing"],"hinge",["glutes","hamstrings"],["obliques","lower_back","lats","forearms"],"uni","ballistic",2,2,10,"side",False,"Same hip snap as the two-hand swing; keep shoulders square and resist the twist.",False),
  ("swing_h2h","Hand-to-Hand Swing",["Alternating Swing","Alternating Swings"],"hinge",["glutes","hamstrings"],["obliques","forearms","lats"],"alt","ballistic",2,2,20,"total",False,"Switch hands at the top when the bell floats weightless.",False),
- ("high_swing_rot","High Swing + Rotation",["Single-Arm High Swing + Rotation"],"hinge",["glutes","hamstrings","obliques"],["shoulders","forearms"],"uni","ballistic",2,2,10,"side",False,"One-arm swing driven higher, rotating the torso toward the working side at the top.",True),
+ ("high_swing_1a","High Swing + Rotation",["Single-Arm High Swing + Rotation"],"hinge",["glutes","hamstrings","obliques"],["shoulders","forearms"],"uni","ballistic",2,2,10,"side",False,"One-arm swing driven higher, rotating the torso toward the working side at the top.",True),
  ("woodchop_swing","Rotational Woodchop Swing",["Woodchop Swing"],"hinge",["glutes","obliques"],["hamstrings","shoulders","abs"],"alt","ballistic",2,1,16,"total",False,"Swing on a diagonal: from outside one knee up across the body, pivoting the back foot.",True),
  ("atlas_swing","Atlas Swing",[],"hinge",["glutes","hamstrings","shoulders"],["abs","forearms"],"bi","ballistic",2,2,16,"total",False,"Creator-named swing variation; check the reference video for the exact path.",True),
  ("deadlift","Deadlift",["Kettlebell Deadlift","Sumo Deadlift"],"hinge",["glutes","hamstrings"],["quads","lower_back","forearms"],"bi","grind",1,1,12,"total",False,"Bell between the feet, push hips back, flat back, stand tall by driving through the floor.",False),
@@ -144,6 +144,7 @@ MODIFIERS = {
 
 from patches import PATCH, REMOVE
 from docs import DOCS
+MV2 = json.load(open("muscles_v2.json"))
 KEYS = ["id","name","aliases","pattern","primary","secondary","side","mode","level","grip","reps","unit","kneel_ok","cue","verify"]
 
 def illustration_prompt(m):
@@ -156,6 +157,15 @@ for row in M:
     if m["id"] in REMOVE: continue
     m.update(PATCH.get(m["id"], {}))
     m["docs"] = DOCS[m["id"]]
+    v2 = MV2["moves"].get(m["id"])
+    if v2:
+        m["primary_detail"], m["secondary_detail"] = v2["primary"], v2["secondary"]
+        zp = list(dict.fromkeys(MV2["tags"][t]["zone"] for t in v2["primary"]))
+        zs = [z for z in dict.fromkeys(MV2["tags"][t]["zone"] for t in v2["secondary"]) if z not in zp]
+        m["primary"], m["secondary"] = zp, zs
+    m["verify"] = m["docs"]["status"] == "confirm"
+    if m["side"] == "alt" and m["unit"] == "side":   # convention: alternating moves count total reps
+        m["unit"] = "total"; m["reps"] = m["reps"] * 2
     for k in ("primary","secondary"):
         for mu in m[k]:
             assert mu in MUSCLES, (m["id"], mu)
@@ -188,7 +198,7 @@ T = [
       items=["8/dir orbit","8/side wood_chop","10/side russian_twist","10 tricep_extension","6/side pushup_pull_through"]),
  # dailyrepsvasyl
  dict(id="dv-12", source="dailyrepsvasyl", day=12, kg=12, title="Upper body cooked", fmt=("amrap",30), result=7,
-      items=["10 kneeling:bicep_curl > shoulder_press","12 rdl > high_pull","8/side halo > hip_sweep","12 goblet_squat > press_out","20 alternating:around_the_world"]),
+      items=["10 kneeling:bicep_curl > shoulder_press","12 rdl > high_pull","8/side halo > wood_chop","12 goblet_squat > press_out","20 alternating:around_the_world"]),
  dict(id="dv-13", source="dailyrepsvasyl", day=13, kg=12, title="Sneaks up fast", fmt=("amrap",30), result=None,
       items=["10/side kneeling:wood_chop","10 swing > goblet_squat","10 bicep_curl > shoulder_press > tricep_extension","12 high_pull","10 seated_chest_press"]),
  dict(id="dv-14", source="dailyrepsvasyl", day=14, kg=12, title="Simple on paper", fmt=("amrap",30), result=None,
@@ -222,11 +232,11 @@ T = [
  dict(id="dv-29", source="dailyrepsvasyl", day=29, kg=16, title="Core destroyer", fmt=("amrap",30), result=None, finisher="Max kettlebell sit-ups",
       items=["15/side around_the_world","16 alternating:around_the_world > wood_chop","12 cross_body_pullover","8/side kneeling:uppercut","12 kneeling:rainbow","20 core_sweeper"]),
  dict(id="dv-30", source="dailyrepsvasyl", day=30, kg=16, title="Thrusters & renegades", fmt=("amrap",30), result=4,
-      items=["10 thruster","8/side pushup > renegade_row","10/side high_swing_rot","10t wide:halo > reverse_lunge","20 russian_twist"]),
+      items=["10 thruster","8/side pushup > renegade_row","10/side high_swing_1a","10t wide:halo > reverse_lunge","20 russian_twist"]),
  dict(id="dv-32", source="dailyrepsvasyl", day=32, kg=16, title="Squats to halos", fmt=("amrap",30), result=None,
       items=["12 goblet_squat > halo","10/side split_stance:row","12 bicep_curl > tricep_extension","12 plus_rotation:reverse_lunge","12 shoulder_press > leg_raise"]),
  dict(id="dv-33", source="dailyrepsvasyl", day=33, kg=16, title="Corkscrews & wide halos", fmt=("amrap",30), result=None,
-      items=["12/side corkscrew","15 pullover","12/side wide:halo","30 core_sweeper","15 crush_grip_pushup"]),
+      note="Original opened with 12/side Corkscrews (removed from the library)", items=["15 pullover","12/side wide:halo","30 core_sweeper","15 crush_grip_pushup"]),
  dict(id="dv-34", source="dailyrepsvasyl", day=34, kg=16, title="Forearm burner", fmt=("amrap",30), result=4, note="Forearms were wrecked the next day",
       items=["15 goblet_squat > pullover","10/side kneeling,wide:wood_chop","12 kneeling:reverse_curl","16 reverse_lunge_swing","12 clean > crush_grip_press"]),
  dict(id="dv-35", source="dailyrepsvasyl", day=35, kg=16, title="Easier recovery day", fmt=("amrap",30), result=None, note="Lighter on grip after day 34",
@@ -238,7 +248,7 @@ T = [
  dict(id="dv-38", source="dailyrepsvasyl", day=38, kg=16, title="Woodchop swings", fmt=("amrap",30), result=None,
       items=["16 woodchop_swing","12 tricep_extension","30 core_sweeper","10/side split_stance:row","20 alternating,wide:halo"]),
  dict(id="dv-39", source="dailyrepsvasyl", day=39, kg=16, title="New favourites", fmt=("amrap",30), result=None,
-      items=["12 halo > pivot_lunge","10 crush_grip_press","12/side corkscrew","20 reverse_lunge > atw_chop","10/side explosive_rotation > grave_digger"]),
+      note="Original included 12/side Corkscrews (removed from the library)", items=["12 halo > pivot_lunge","10 crush_grip_press","20 reverse_lunge > atw_chop","10/side explosive_rotation > grave_digger"]),
  dict(id="dv-40", source="dailyrepsvasyl", day=40, kg=16, title="Slow day on the clock", fmt=("amrap",30), result=3,
       items=["12 goblet_squat > halo","12 explosive_rotation > pullover","8/side half_kneeling,low_to_high:wood_chop > press_out","8/side reverse_lunge > shoulder_press","8/side elevated:pushup > renegade_row"]),
  dict(id="dv-41", source="dailyrepsvasyl", day=41, kg=16, title="Atlas swings", fmt=("amrap",30), result=5,
@@ -250,7 +260,7 @@ T = [
  dict(id="dv-44", source="dailyrepsvasyl", day=44, title="Fully kneeling workout", fmt=("amrap",30), result=9, rest=60,
       items=["10 kneeling:grave_digger","10 kneeling:tricep_extension","10 kneeling:bicep_curl","10 kneeling:atw_chop","10 kneeling:cross_body_high_pull"]),
  dict(id="dv-46", source="dailyrepsvasyl", day=46, title="3 exercises, 420 reps", fmt=("amrap",30), result=7,
-      items=["10/side corkscrew","20 alternating:halo","20 swing"]),
+      note="Original opened with 10/side Corkscrews (removed from the library)", items=["20 alternating:halo","20 swing"]),
  dict(id="dv-48", source="dailyrepsvasyl", day=48, title="New kettlebell", fmt=("amrap",30), result=None, note="Kept simple to get used to the new weight",
       items=["10 goblet_squat > grave_digger","8 tricep_extension","8/side uppercut","10 reverse_lunge > halo","10 bicep_curl"]),
  dict(id="dv-49", source="dailyrepsvasyl", day=49, title="Arms speak to management", fmt=("amrap",30), result=3,
@@ -263,8 +273,8 @@ T = [
       items=["12 alternating:split_squat > pullover","10 deadlift > row","8/side explosive:uppercut","12 reverse_lunge > halo"]),
  dict(id="dv-53", source="dailyrepsvasyl", day=53, title="Exercise 3 fried me", fmt=("amrap",30), result=None,
       items=["16 explosive:grave_digger","8/side floor_press","8/side row > clean","15 explosive:pullover","12 crush_grip_pushup"]),
- dict(id="dv-54", source="dailyrepsvasyl", day=54, title="Core did not enjoy this", fmt=("amrap",30), result=None,
-      items=["8/side corkscrew > shoulder_press","16t reverse_lunge > atw_chop","8/side explosive:uppercut","20 ballistic_row","15 sit_up > tricep_extension"]),
+ dict(id="dv-54", source="dailyrepsvasyl", day=54, title="Core did not enjoy this", fmt=("amrap",30), result=None, note="Original was Corkscrews → Presses (Corkscrew removed from the library)",
+      items=["8/side shoulder_press","16t reverse_lunge > atw_chop","8/side explosive:uppercut","20 ballistic_row","15 sit_up > tricep_extension"]),
 ]
 
 REP_RE = re.compile(r"^(\d+)(?:-(\d+))?(t|/side|/dir)?$")
@@ -306,6 +316,7 @@ used = {st["move"] for t in templates for it in t["items"] for st in it["steps"]
 data = {
     "version": 1,
     "muscles": MUSCLES,
+    "muscle_detail": MV2["tags"],
     "patterns": {k: {"label": v[0], "region": v[1]} for k, v in PATTERNS.items()},
     "modifiers": MODIFIERS,
     "movements": movements,

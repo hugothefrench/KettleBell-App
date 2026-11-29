@@ -1,5 +1,5 @@
 # Corrections from Hugo's own descriptions of the Instagram moves (30 Oct 2026).
-REMOVE = {"jackknife_bu_press", "over_the_shoulder", "body_rotation"}
+REMOVE = {"jackknife_bu_press", "over_the_shoulder", "body_rotation", "corkscrew", "hip_sweep"}
 
 PATCH = {
  "atlas_swing": dict(primary=["glutes","hamstrings","obliques"], secondary=["quads","shoulders","forearms"], side="alt",
@@ -33,7 +33,7 @@ PATCH = {
  "carryover": dict(cue="Usually kneeling: lift the bell with both hands from one side and carry it over to the other, as if clearing an obstacle in the middle.", verify=False),
  "side_pull": dict(pattern="flow", primary=["shoulders","obliques"], secondary=["abs","forearms"], side="alt", unit="side", kneel_ok=True,
      cue="Bell in both hands in front, elbows slightly bent; raise it from side to side while your body keeps facing forward.", verify=False),
- "high_swing_rot": dict(name="One-Arm High Swing", aliases=["Single-Arm High Swing","High Swing + Rotation"],
+ "high_swing_1a": dict(name="One-Arm High Swing", aliases=["Single-Arm High Swing","High Swing + Rotation"],
      primary=["glutes","hamstrings"], secondary=["shoulders","obliques","forearms"],
      cue="A one-arm swing driven higher than chest height.", verify=False),
  "woodchop_swing": dict(verify=False),
@@ -59,4 +59,34 @@ PATCH = {
  "knee_tuck": dict(cue="Seated on your butt, bring knees to chest and chest to knees at the same time, then extend.", verify=False),
  "knee_drive": dict(primary=["abs","quads"], secondary=["glutes"],
      cue="Drive one knee up toward your chest; often paired with a goblet squat, driving a knee up on the way out of each squat.", verify=False),
+ # --- round 3: Hugo's audit (29 Nov 2026) ---
+ "deadlift": dict(aliases=["Kettlebell Deadlift"]),
+ "high_swing_1a": dict(aliases=["Single-Arm High Swing"]),
+ "cossack_squat": dict(unit="total", reps=16),
+ "lateral_lunge": dict(unit="total", reps=16),
+ "pushup_pull_through": dict(unit="total", reps=20),
+ "renegade_row": dict(unit="total", reps=16),
+ "plank_pull_through": dict(unit="total", reps=20),
+ "side_pull": dict(unit="total", reps=16),
+ "thruster": dict(cue="Bell by the horns at the chest; squat, then drive up straight into a press overhead in one motion."),
+ "reverse_lunge_swing": dict(cue="Step back into a reverse lunge and swing the bell to the outside of the front knee."),
+ "split_squat": dict(name="Split Squat", aliases=["Split-Stance Squat","Split-Stance Lunge"]),
+ "offset_press": dict(grip=1),
+ "floor_press": dict(name="Floor Press", aliases=["Chest Press","Kettlebell Floor Press","Lying Chest Press","Single-Arm Chest Press","Horizontal Chest Press"]),
+ "crush_grip_pushup": dict(grip=0, aliases=["Close-Grip Push-Up"], cue="Hands together under the chest, press them toward each other, elbows tucked."),
+ "horizontal_twist_press": dict(side="bi"),
+ "kb_pushup": dict(level=2, aliases=["KB Push-Up","KB Grip Push-Up"], cue="Both hands on the bell handle for a close-grip push-up; keep the bell steady and the plank tight."),
+ "press_out": dict(aliases=[]),
+ "ballistic_row": dict(kneel_ok=False),
+ "high_row": dict(kneel_ok=False),
+ "row": dict(kneel_ok=False),
+ "rotational_row": dict(kneel_ok=False),
+ "pullover": dict(aliases=["Kneeling Pullover"]),
+ "lateral_raise": dict(name="Lateral Raise", aliases=["Side Raise","KB Side Raise"]),
+ "core_sweeper": dict(kneel_ok=False),
+ "grave_digger": dict(kneel_ok=False),
+ "knee_drive": dict(kneel_ok=False),
+ "dead_bug": dict(side="alt", unit="total", reps=20, cue="Bell pressed up in both hands, lower one leg at a time, low back pinned."),
+ "sit_up": dict(aliases=["Sit-Up"]),
+ "figure_8": dict(cue="Half-squat hinge, pass the bell through the legs hand to hand; hips drive it, arms just guide it."),
 }

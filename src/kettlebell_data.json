@@ -15,7 +15,90 @@
   "quads": "Quads",
   "hamstrings": "Hamstrings",
   "adductors": "Inner thighs",
-  "calves": "Calves"
+  "calves": "Calves",
+  "hip_flexors": "Hip flexors"
+ },
+ "muscle_detail": {
+  "front_delts": {
+   "label": "Front delts",
+   "zone": "shoulders"
+  },
+  "side_delts": {
+   "label": "Side delts",
+   "zone": "shoulders"
+  },
+  "rear_delts": {
+   "label": "Rear delts",
+   "zone": "shoulders"
+  },
+  "traps": {
+   "label": "Traps",
+   "zone": "upper_back"
+  },
+  "mid_back": {
+   "label": "Mid back",
+   "zone": "upper_back"
+  },
+  "lats": {
+   "label": "Lats",
+   "zone": "lats"
+  },
+  "lower_back": {
+   "label": "Lower back",
+   "zone": "lower_back"
+  },
+  "chest": {
+   "label": "Chest",
+   "zone": "chest"
+  },
+  "biceps": {
+   "label": "Biceps",
+   "zone": "biceps"
+  },
+  "triceps": {
+   "label": "Triceps",
+   "zone": "triceps"
+  },
+  "forearms": {
+   "label": "Forearms & grip",
+   "zone": "forearms"
+  },
+  "abs": {
+   "label": "Abs",
+   "zone": "abs"
+  },
+  "obliques": {
+   "label": "Obliques",
+   "zone": "obliques"
+  },
+  "hip_flexors": {
+   "label": "Hip flexors",
+   "zone": "hip_flexors"
+  },
+  "glutes": {
+   "label": "Glutes",
+   "zone": "glutes"
+  },
+  "side_glutes": {
+   "label": "Side glutes",
+   "zone": "glutes"
+  },
+  "hamstrings": {
+   "label": "Hamstrings",
+   "zone": "hamstrings"
+  },
+  "quads": {
+   "label": "Quads",
+   "zone": "quads"
+  },
+  "adductors": {
+   "label": "Adductors",
+   "zone": "adductors"
+  },
+  "calves": {
+   "label": "Calves",
+   "zone": "calves"
+  }
  },
  "patterns": {
   "hinge": {
@@ -136,6 +219,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "lower_back",
+    "lats",
+    "abs",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Two-Hand+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Two-Hand+Swing+exercise+form"
@@ -191,6 +284,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "obliques",
+    "lower_back",
+    "lats",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+One-Arm+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+One-Arm+Swing+exercise+form"
@@ -215,8 +318,8 @@
    ],
    "secondary": [
     "obliques",
-    "forearms",
-    "lats"
+    "lats",
+    "forearms"
    ],
    "side": "alt",
    "mode": "ballistic",
@@ -246,6 +349,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "obliques",
+    "lats",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Hand-to-Hand+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Hand-to-Hand+Swing+exercise+form"
@@ -257,11 +369,10 @@
    }
   },
   {
-   "id": "high_swing_rot",
-   "name": "One-Arm High Swing",
+   "id": "high_swing_1a",
+   "name": "High Swing + Rotation",
    "aliases": [
-    "Single-Arm High Swing",
-    "High Swing + Rotation"
+    "Single-Arm High Swing"
    ],
    "pattern": "hinge",
    "primary": [
@@ -271,6 +382,7 @@
    "secondary": [
     "shoulders",
     "obliques",
+    "lats",
     "forearms"
    ],
    "side": "uni",
@@ -280,7 +392,7 @@
    "reps": 10,
    "unit": "side",
    "kneel_ok": false,
-   "cue": "A one-arm swing driven higher than chest height.",
+   "cue": "One-arm swing driven higher, rotating the torso toward the working side at the top.",
    "verify": false,
    "docs": {
     "setup": "Same setup as the one-arm swing.",
@@ -302,14 +414,24 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "obliques",
+    "lats",
+    "forearms"
+   ],
    "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+One-Arm+High+Swing+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+One-Arm+High+Swing+exercise+form"
+    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+High+Swing+++Rotation+exercise",
+    "video": "https://www.youtube.com/results?search_query=kettlebell+High+Swing+++Rotation+exercise+form"
    },
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell one-arm high swing: show start and end positions side by side with a motion arrow. A one-arm swing driven higher than chest height."
+    "prompt": "Clean line illustration of a person doing a kettlebell high swing + rotation: show start and end positions side by side with a motion arrow. One-arm swing driven higher, rotating the torso toward the working side at the top."
    }
   },
   {
@@ -357,6 +479,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "hamstrings",
+    "front_delts",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Rotational+Woodchop+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Rotational+Woodchop+Swing+exercise+form"
@@ -411,6 +542,17 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "quads",
+    "side_glutes",
+    "front_delts",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Atlas+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Atlas+Swing+exercise+form"
@@ -425,8 +567,7 @@
    "id": "deadlift",
    "name": "Deadlift",
    "aliases": [
-    "Kettlebell Deadlift",
-    "Sumo Deadlift"
+    "Kettlebell Deadlift"
    ],
    "pattern": "hinge",
    "primary": [
@@ -436,6 +577,7 @@
    "secondary": [
     "quads",
     "lower_back",
+    "lats",
     "forearms"
    ],
    "side": "bi",
@@ -468,6 +610,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "quads",
+    "lower_back",
+    "lats",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Deadlift+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Deadlift+exercise+form"
@@ -491,8 +643,8 @@
     "obliques"
    ],
    "secondary": [
-    "forearms",
-    "quads"
+    "quads",
+    "forearms"
    ],
    "side": "uni",
    "mode": "grind",
@@ -523,6 +675,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "side_glutes",
+    "quads",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Suitcase+Deadlift+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Suitcase+Deadlift+exercise+form"
@@ -577,6 +739,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "lower_back",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Romanian+Deadlift+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Romanian+Deadlift+exercise+form"
@@ -600,8 +770,7 @@
    ],
    "secondary": [
     "lower_back",
-    "obliques",
-    "calves"
+    "obliques"
    ],
    "side": "uni",
    "mode": "grind",
@@ -631,6 +800,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "hamstrings",
+    "glutes",
+    "side_glutes"
+   ],
+   "secondary_detail": [
+    "lower_back",
+    "obliques"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Single-Leg+RDL+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Single-Leg+RDL+exercise+form"
@@ -666,7 +844,7 @@
    "cue": "Bell on the hips, drive up through the heels and squeeze the glutes at the top; ribs down.",
    "verify": false,
    "docs": {
-    "setup": "Lie on your back, knees bent, feet flat. Bell resting on your hips, held with both hands. For the elevated version, feet or shoulders on a bench or couch.",
+    "setup": "Lie on your back, knees bent, feet flat. Bell resting on your hips, held with both hands. For the elevated version, put your feet on a bench or couch.",
     "steps": [
      "Press through your heels and lift the hips.",
      "Squeeze the glutes hard at the top for a second.",
@@ -684,6 +862,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes"
+   ],
+   "secondary_detail": [
+    "hamstrings",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Glute+Bridge+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Glute+Bridge+exercise+form"
@@ -707,6 +892,7 @@
    ],
    "secondary": [
     "lats",
+    "upper_back",
     "biceps",
     "forearms",
     "abs"
@@ -740,6 +926,17 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "lats",
+    "traps",
+    "biceps",
+    "forearms",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Clean+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Clean+exercise+form"
@@ -757,11 +954,12 @@
    "pattern": "hinge",
    "primary": [
     "glutes",
-    "hamstrings",
-    "quads"
+    "hamstrings"
    ],
    "secondary": [
+    "quads",
     "upper_back",
+    "lats",
     "forearms"
    ],
    "side": "uni",
@@ -778,7 +976,7 @@
     "steps": [
      "Hinge and grab the handle.",
      "Explode up with the hips, pulling the bell close to the body.",
-     "Roll it into the rack position.",
+     "Roll it into the rack position: elbow tucked, bell resting on the forearm and chest.",
      "Lower it back to the floor with control each rep."
     ],
     "cues": [
@@ -792,6 +990,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_detail": [
+    "quads",
+    "traps",
+    "lats",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Dead+Clean+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Dead+Clean+exercise+form"
@@ -810,11 +1018,11 @@
    ],
    "pattern": "pull",
    "primary": [
+    "shoulders",
     "upper_back",
     "glutes"
    ],
    "secondary": [
-    "shoulders",
     "hamstrings",
     "forearms"
    ],
@@ -847,6 +1055,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "rear_delts",
+    "traps",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "hamstrings",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+High+Pull+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+High+Pull+exercise+form"
@@ -863,14 +1081,14 @@
    "aliases": [],
    "pattern": "pull",
    "primary": [
+    "shoulders",
     "upper_back",
     "glutes"
    ],
    "secondary": [
-    "shoulders",
     "hamstrings",
-    "forearms",
-    "obliques"
+    "obliques",
+    "forearms"
    ],
    "side": "uni",
    "mode": "ballistic",
@@ -899,6 +1117,17 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "rear_delts",
+    "traps",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "hamstrings",
+    "obliques",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Single-Arm+High+Pull+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Single-Arm+High+Pull+exercise+form"
@@ -915,8 +1144,8 @@
    "aliases": [],
    "pattern": "pull",
    "primary": [
-    "upper_back",
     "shoulders",
+    "upper_back",
     "obliques"
    ],
    "secondary": [
@@ -952,6 +1181,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "rear_delts",
+    "traps",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "lats",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Cross-Body+High+Pull+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Cross-Body+High+Pull+exercise+form"
@@ -968,12 +1207,12 @@
    "aliases": [],
    "pattern": "pull",
    "primary": [
-    "upper_back",
+    "shoulders",
     "obliques",
     "glutes"
    ],
    "secondary": [
-    "shoulders",
+    "upper_back",
     "forearms"
    ],
    "side": "uni",
@@ -1003,6 +1242,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "rear_delts",
+    "obliques",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "traps",
+    "mid_back",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Rotational+High+Pull+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Rotational+High+Pull+exercise+form"
@@ -1024,8 +1273,7 @@
    ],
    "secondary": [
     "obliques",
-    "biceps",
-    "glutes"
+    "biceps"
    ],
    "side": "alt",
    "mode": "ballistic",
@@ -1056,6 +1304,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "side_delts",
+    "traps"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "obliques",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Ballistic+Upright+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Ballistic+Upright+Row+exercise+form"
@@ -1111,6 +1368,17 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "traps",
+    "rear_delts",
+    "forearms",
+    "obliques"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Snatch+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Snatch+exercise+form"
@@ -1127,12 +1395,15 @@
    "aliases": [],
    "pattern": "flow",
    "primary": [
-    "hamstrings",
     "glutes",
+    "hamstrings",
     "forearms"
    ],
    "secondary": [
-    "obliques"
+    "abs",
+    "obliques",
+    "shoulders",
+    "quads"
    ],
    "side": "bi",
    "mode": "ballistic",
@@ -1141,10 +1412,10 @@
    "reps": 10,
    "unit": "total",
    "kneel_ok": false,
-   "cue": "Stay hinged and pass the bell hand to hand through the legs in a figure-eight.",
+   "cue": "Half-squat hinge, pass the bell through the legs hand to hand; hips drive it, arms just guide it.",
    "verify": false,
    "docs": {
-    "setup": "Wide stance, hinged position, bell in one hand.",
+    "setup": "Feet slightly wider than hip width. Half-squat hinge with a flat back and chest up, bell in one hand.",
     "steps": [
      "Pass the bell between your legs from front to back.",
      "Take it with the other hand behind the leg.",
@@ -1152,16 +1423,29 @@
      "Keep tracing a figure-eight."
     ],
     "cues": [
-     "Stay hinged with a flat back the whole time.",
-     "Keep the movement smooth and rhythmic.",
-     "Soft knees."
+     "Hips drive the bell; arms just guide it like a pendulum.",
+     "Stay in the hinge with a flat back the whole time.",
+     "Chest up, soft knees.",
+     "Smooth, rhythmic passes."
     ],
     "mistakes": [
-     "Standing up between passes.",
+     "Standing too upright: no room for the bell between the legs.",
+     "Narrow stance.",
      "Rounding the back."
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "hamstrings",
+    "forearms"
+   ],
+   "secondary_detail": [
+    "abs",
+    "obliques",
+    "front_delts",
+    "quads"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Figure+8+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Figure+8+exercise+form"
@@ -1169,7 +1453,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell figure 8: show start and end positions side by side with a motion arrow. Stay hinged and pass the bell hand to hand through the legs in a figure-eight."
+    "prompt": "Clean line illustration of a person doing a kettlebell figure 8: show start and end positions side by side with a motion arrow. Half-squat hinge, pass the bell through the legs hand to hand; hips drive it, arms just guide it."
    }
   },
   {
@@ -1219,6 +1503,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "adductors",
+    "abs",
+    "mid_back"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Goblet+Squat+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Goblet+Squat+exercise+form"
@@ -1269,6 +1562,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "adductors",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Sumo+Squat+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Sumo+Squat+exercise+form"
@@ -1281,9 +1582,9 @@
   },
   {
    "id": "split_squat",
-   "name": "Split-Stance Squat",
+   "name": "Split Squat",
    "aliases": [
-    "Split Squat",
+    "Split-Stance Squat",
     "Split-Stance Lunge"
    ],
    "pattern": "lunge",
@@ -1323,14 +1624,23 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "adductors",
+    "side_glutes",
+    "abs"
+   ],
    "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Split-Stance+Squat+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Split-Stance+Squat+exercise+form"
+    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Split+Squat+exercise",
+    "video": "https://www.youtube.com/results?search_query=kettlebell+Split+Squat+exercise+form"
    },
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell split-stance squat: show start and end positions side by side with a motion arrow. Staggered stance, drop the back knee straight down, keep the torso tall."
+    "prompt": "Clean line illustration of a person doing a kettlebell split squat: show start and end positions side by side with a motion arrow. Staggered stance, drop the back knee straight down, keep the torso tall."
    }
   },
   {
@@ -1350,8 +1660,8 @@
    "mode": "grind",
    "level": 2,
    "grip": 0,
-   "reps": 8,
-   "unit": "side",
+   "reps": 16,
+   "unit": "total",
    "kneel_ok": false,
    "cue": "Wide stance, sit deep into one hip while the other leg stays straight, toes up.",
    "verify": false,
@@ -1373,6 +1683,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "adductors",
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "hamstrings",
+    "side_glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Cossack+Squat+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Cossack+Squat+exercise+form"
@@ -1425,6 +1744,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "abs",
+    "obliques"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Front+Rack+Squat+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Front+Rack+Squat+exercise+form"
@@ -1456,10 +1783,10 @@
    "reps": 10,
    "unit": "total",
    "kneel_ok": false,
-   "cue": "Squat, then drive out of the bottom straight into a press overhead in one motion.",
+   "cue": "Bell by the horns at the chest; squat, then drive up straight into a press overhead in one motion.",
    "verify": false,
    "docs": {
-    "setup": "Bell in the rack (one hand) or held by the horns at the chest.",
+    "setup": "Hold the bell by the horns at your chest with both hands, feet shoulder width.",
     "steps": [
      "Squat down.",
      "Drive up explosively.",
@@ -1477,6 +1804,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "triceps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Thruster+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Thruster+exercise+form"
@@ -1484,7 +1820,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell thruster: show start and end positions side by side with a motion arrow. Squat, then drive out of the bottom straight into a press overhead in one motion."
+    "prompt": "Clean line illustration of a person doing a kettlebell thruster: show start and end positions side by side with a motion arrow. Bell by the horns at the chest; squat, then drive up straight into a press overhead in one motion."
    }
   },
   {
@@ -1530,6 +1866,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "adductors",
+    "side_glutes",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Reverse+Lunge+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Reverse+Lunge+exercise+form"
@@ -1582,6 +1927,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "adductors",
+    "side_glutes",
+    "obliques"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Pivot+Lunge+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Pivot+Lunge+exercise+form"
@@ -1611,8 +1965,8 @@
    "mode": "grind",
    "level": 1,
    "grip": 0,
-   "reps": 8,
-   "unit": "side",
+   "reps": 16,
+   "unit": "total",
    "kneel_ok": false,
    "cue": "Step wide to one side and sit into that hip, other leg straight.",
    "verify": false,
@@ -1634,6 +1988,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "adductors",
+    "quads",
+    "glutes"
+   ],
+   "secondary_detail": [
+    "hamstrings",
+    "side_glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Lateral+Lunge+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Lateral+Lunge+exercise+form"
@@ -1661,20 +2024,20 @@
    ],
    "side": "alt",
    "mode": "ballistic",
-   "level": 2,
+   "level": 3,
    "grip": 2,
    "reps": 16,
    "unit": "total",
    "kneel_ok": false,
-   "cue": "Step back into a reverse lunge and swing the bell to the side opposite the lunging leg.",
+   "cue": "Step back into a reverse lunge and swing the bell to the outside of the front knee.",
    "verify": false,
    "docs": {
     "setup": "Stand tall, bell in both hands in front of the hips.",
     "steps": [
      "Step back into a reverse lunge.",
-     "As you lower, swing the bell to the side opposite the leg that steps back.",
+     "As you lower, swing the bell to the outside of the front knee.",
      "Drive through the front foot to stand, bringing the bell back to the centre.",
-     "Alternate legs and sides."
+     "Alternate legs; the bell always goes to the outside of the front knee."
     ],
     "cues": [
      "Torso stays tall in the lunge.",
@@ -1688,6 +2051,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "glutes",
+    "quads",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "hamstrings",
+    "front_delts",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Reverse+Lunge+Swing+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Reverse+Lunge+Swing+exercise+form"
@@ -1695,7 +2068,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell reverse lunge swing: show start and end positions side by side with a motion arrow. Step back into a reverse lunge and swing the bell to the side opposite the lunging leg."
+    "prompt": "Clean line illustration of a person doing a kettlebell reverse lunge swing: show start and end positions side by side with a motion arrow. Step back into a reverse lunge and swing the bell to the outside of the front knee."
    }
   },
   {
@@ -1746,6 +2119,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "side_delts",
+    "traps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Shoulder+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Shoulder+Press+exercise+form"
@@ -1767,6 +2149,7 @@
     "quads"
    ],
    "secondary": [
+    "glutes",
     "calves",
     "abs"
    ],
@@ -1798,6 +2181,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "triceps",
+    "quads"
+   ],
+   "secondary_detail": [
+    "glutes",
+    "calves",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Push+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Push+Press+exercise+form"
@@ -1848,6 +2241,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "forearms"
+   ],
+   "secondary_detail": [
+    "triceps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Bottoms-Up+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Bottoms-Up+Press+exercise+form"
@@ -1874,11 +2275,11 @@
    "side": "uni",
    "mode": "grind",
    "level": 2,
-   "grip": 0,
+   "grip": 1,
    "reps": 10,
    "unit": "side",
    "kneel_ok": true,
-   "cue": "One hand under the bell's ball pressing it over the shoulder, the other hand on the handle to steady it.",
+   "cue": "Press with the load off-centre so the trunk has to resist leaning.",
    "verify": false,
    "docs": {
     "setup": "Stand tall. Hold the bell by its ball with one hand over that shoulder; the other hand holds the handle.",
@@ -1900,6 +2301,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "forearms",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Offset+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Offset+Press+exercise+form"
@@ -1907,15 +2316,13 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell offset press: show start and end positions side by side with a motion arrow. One hand under the bell's ball pressing it over the shoulder, the other hand on the handle to steady it."
+    "prompt": "Clean line illustration of a person doing a kettlebell offset press: show start and end positions side by side with a motion arrow. Press with the load off-centre so the trunk has to resist leaning."
    }
   },
   {
    "id": "press_out",
    "name": "Press-Out",
-   "aliases": [
-    "Squat Press-Out"
-   ],
+   "aliases": [],
    "pattern": "push_h",
    "primary": [
     "shoulders",
@@ -1952,6 +2359,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "chest"
+   ],
+   "secondary_detail": [
+    "abs",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Press-Out+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Press-Out+exercise+form"
@@ -1964,9 +2379,10 @@
   },
   {
    "id": "floor_press",
-   "name": "Chest Press",
+   "name": "Floor Press",
    "aliases": [
-    "Floor Press",
+    "Chest Press",
+    "Kettlebell Floor Press",
     "Lying Chest Press",
     "Single-Arm Chest Press",
     "Horizontal Chest Press"
@@ -2007,14 +2423,21 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "front_delts"
+   ],
    "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Chest+Press+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Chest+Press+exercise+form"
+    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Floor+Press+exercise",
+    "video": "https://www.youtube.com/results?search_query=kettlebell+Floor+Press+exercise+form"
    },
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell chest press: show start and end positions side by side with a motion arrow. Lying on your back, press the bell up over the shoulder; pause with the triceps on the floor."
+    "prompt": "Clean line illustration of a person doing a kettlebell floor press: show start and end positions side by side with a motion arrow. Lying on your back, press the bell up over the shoulder; pause with the triceps on the floor."
    }
   },
   {
@@ -2058,6 +2481,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "front_delts",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+45°+Seated+Chest+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+45°+Seated+Chest+Press+exercise+form"
@@ -2074,11 +2505,12 @@
    "aliases": [],
    "pattern": "push_h",
    "primary": [
-    "chest",
     "shoulders"
    ],
    "secondary": [
+    "chest",
     "abs",
+    "obliques",
     "triceps"
    ],
    "side": "alt",
@@ -2094,22 +2526,32 @@
     "setup": "Stand tall, holding the bell upside down by the horns at the chest.",
     "steps": [
      "Start with the bell near the left shoulder.",
-     "Push it outward and forward in a big circle in front of you.",
+     "Push it outward and forward in an arc in front of you.",
      "Finish near the right shoulder.",
-     "Reverse the circle back to the left."
+     "Arc back to the left. Unlike the Orbit, it travels between the shoulders and doesn't go all the way round."
     ],
     "cues": [
-     "Arms push outward through the circle; feel the chest work.",
+     "Front shoulders move the bell; keep the arms pushing out through the arc.",
      "Core tight, hips and torso stay still.",
-     "Smooth, controlled circle.",
+     "Smooth, controlled arc.",
      "Shoulders down, away from the ears."
     ],
     "mistakes": [
      "Leaning or swaying with the bell.",
-     "Letting the circle get small and lazy."
+     "Letting the arc get small and lazy."
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary_detail": [
+    "chest",
+    "abs",
+    "obliques",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Side-to-Side+Chest+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Side-to-Side+Chest+Press+exercise+form"
@@ -2134,14 +2576,14 @@
     "triceps",
     "abs"
    ],
-   "side": "alt",
+   "side": "bi",
    "mode": "grind",
    "level": 2,
    "grip": 0,
    "reps": 10,
    "unit": "total",
    "kneel_ok": true,
-   "cue": "Bell upside down at the chest: twist left, twist right, then press it straight out.",
+   "cue": "Press the bell out from the chest while rotating the torso to one side.",
    "verify": false,
    "docs": {
     "setup": "Stand tall, holding the bell upside down by the horns close to the chest.",
@@ -2163,6 +2605,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "chest",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "triceps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Horizontal+Twist+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Horizontal+Twist+Press+exercise+form"
@@ -2170,7 +2621,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell horizontal twist press: show start and end positions side by side with a motion arrow. Bell upside down at the chest: twist left, twist right, then press it straight out."
+    "prompt": "Clean line illustration of a person doing a kettlebell horizontal twist press: show start and end positions side by side with a motion arrow. Press the bell out from the chest while rotating the torso to one side."
    }
   },
   {
@@ -2212,6 +2663,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "biceps",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Reverse-Grip+Chest+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Reverse-Grip+Chest+Press+exercise+form"
@@ -2265,6 +2724,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "front_delts",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Crush-Grip+Press+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Crush-Grip+Press+exercise+form"
@@ -2314,6 +2781,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Push-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Push-Up+exercise+form"
@@ -2343,23 +2818,23 @@
    ],
    "side": "bi",
    "mode": "grind",
-   "level": 1,
+   "level": 2,
    "grip": 1,
    "reps": 10,
    "unit": "total",
    "kneel_ok": false,
-   "cue": "Hands on the bell handle(s) for extra depth; keep the plank tight.",
+   "cue": "Both hands on the bell handle for a close-grip push-up; keep the bell steady and the plank tight.",
    "verify": false,
    "docs": {
-    "setup": "Hands on the bell handle (one bell, both hands) or on the handles of two bells.",
+    "setup": "Bell upright on the floor under your chest. Both hands on the handle, in a high plank.",
     "steps": [
-     "Lower the chest toward the handle.",
+     "Lower your chest toward your hands, elbows close to the body.",
      "Push back up."
     ],
     "cues": [
-     "Same tight plank as a push-up.",
-     "Grip the handle firmly; keep the bell steady.",
-     "Use the extra depth slowly."
+     "Grip the handle firmly and keep the bell from wobbling or tipping.",
+     "Tight plank: glutes and abs squeezed.",
+     "Slow and controlled; this is a close-grip push-up, so the triceps work hard."
     ],
     "mistakes": [
      "Bell wobbling or tipping.",
@@ -2367,6 +2842,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "abs",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Push-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Push-Up+exercise+form"
@@ -2374,42 +2858,44 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell kettlebell push-up: show start and end positions side by side with a motion arrow. Hands on the bell handle(s) for extra depth; keep the plank tight."
+    "prompt": "Clean line illustration of a person doing a kettlebell kettlebell push-up: show start and end positions side by side with a motion arrow. Both hands on the bell handle for a close-grip push-up; keep the bell steady and the plank tight."
    }
   },
   {
    "id": "crush_grip_pushup",
    "name": "Crush-Grip Push-Up",
-   "aliases": [],
+   "aliases": [
+    "Close-Grip Push-Up"
+   ],
    "pattern": "push_h",
    "primary": [
     "chest",
     "triceps"
    ],
    "secondary": [
-    "forearms",
+    "shoulders",
     "abs"
    ],
    "side": "bi",
    "mode": "grind",
    "level": 2,
-   "grip": 1,
+   "grip": 0,
    "reps": 10,
    "unit": "total",
    "kneel_ok": false,
-   "cue": "Both hands squeezing the bell body under your chest; elbows close to the ribs.",
+   "cue": "Hands together under the chest, press them toward each other, elbows tucked.",
    "verify": false,
    "docs": {
-    "setup": "Bell on its side (or upright) under your chest; hands squeezing the bell body.",
+    "setup": "No kettlebell needed. High plank with your hands close together under your chest.",
     "steps": [
-     "Squeeze the bell between your palms.",
-     "Lower your chest toward your hands.",
-     "Push back up."
+     "Squeeze the hands toward each other, as if crushing the floor inward.",
+     "Lower your chest to your hands, elbows tucked to the ribs.",
+     "Push back up, keeping the squeeze."
     ],
     "cues": [
-     "Elbows stay tucked to the ribs (triceps focus).",
-     "Constant squeeze.",
-     "Tight plank."
+     "Constant inward squeeze = more chest and triceps.",
+     "Elbows stay tucked.",
+     "Body in one straight line: glutes and abs tight."
     ],
     "mistakes": [
      "Flaring the elbows.",
@@ -2417,6 +2903,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Crush-Grip+Push-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Crush-Grip+Push-Up+exercise+form"
@@ -2424,7 +2918,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell crush-grip push-up: show start and end positions side by side with a motion arrow. Both hands squeezing the bell body under your chest; elbows close to the ribs."
+    "prompt": "Clean line illustration of a person doing a kettlebell crush-grip push-up: show start and end positions side by side with a motion arrow. Hands together under the chest, press them toward each other, elbows tucked."
    }
   },
   {
@@ -2438,7 +2932,8 @@
     "obliques"
    ],
    "secondary": [
-    "shoulders"
+    "shoulders",
+    "abs"
    ],
    "side": "uni",
    "mode": "grind",
@@ -2467,6 +2962,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Offset+Push-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Offset+Push-Up+exercise+form"
@@ -2498,8 +3002,8 @@
    "mode": "grind",
    "level": 2,
    "grip": 1,
-   "reps": 10,
-   "unit": "side",
+   "reps": 20,
+   "unit": "total",
    "kneel_ok": false,
    "cue": "Push-up, then reach under your body and drag the bell to the other side without twisting the hips.",
    "verify": false,
@@ -2521,6 +3025,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "chest",
+    "triceps",
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "lats",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Push-Up+Pull-Through+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Push-Up+Pull-Through+exercise+form"
@@ -2547,6 +3061,7 @@
     "upper_back"
    ],
    "secondary": [
+    "shoulders",
     "biceps",
     "forearms"
    ],
@@ -2556,7 +3071,7 @@
    "grip": 1,
    "reps": 10,
    "unit": "side",
-   "kneel_ok": true,
+   "kneel_ok": false,
    "cue": "Hinge, flat back, pull the elbow toward your hip and squeeze the shoulder blade.",
    "verify": false,
    "docs": {
@@ -2579,6 +3094,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "mid_back"
+   ],
+   "secondary_detail": [
+    "rear_delts",
+    "biceps",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+One-Arm+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+One-Arm+Row+exercise+form"
@@ -2599,6 +3123,7 @@
     "upper_back"
    ],
    "secondary": [
+    "shoulders",
     "glutes",
     "hamstrings",
     "forearms"
@@ -2609,8 +3134,8 @@
    "grip": 2,
    "reps": 20,
    "unit": "total",
-   "kneel_ok": true,
-   "cue": "Like a normal bent-over row, but pass the bell to the other hand at the top of each row.",
+   "kneel_ok": false,
+   "cue": "From a hinge, swing the bell back and row it explosively toward the hip.",
    "verify": false,
    "docs": {
     "setup": "Hinge forward with a flat back, bell hanging below the chest in one hand.",
@@ -2631,6 +3156,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "mid_back"
+   ],
+   "secondary_detail": [
+    "rear_delts",
+    "glutes",
+    "hamstrings",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Ballistic+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Ballistic+Row+exercise+form"
@@ -2638,7 +3173,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell ballistic row: show start and end positions side by side with a motion arrow. Like a normal bent-over row, but pass the bell to the other hand at the top of each row."
+    "prompt": "Clean line illustration of a person doing a kettlebell ballistic row: show start and end positions side by side with a motion arrow. From a hinge, swing the bell back and row it explosively toward the hip."
    }
   },
   {
@@ -2652,6 +3187,7 @@
     "obliques"
    ],
    "secondary": [
+    "shoulders",
     "biceps"
    ],
    "side": "uni",
@@ -2679,6 +3215,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "mid_back",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "rear_delts",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Cross-Body+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Cross-Body+Row+exercise+form"
@@ -2702,6 +3247,7 @@
     "obliques"
    ],
    "secondary": [
+    "shoulders",
     "biceps"
    ],
    "side": "uni",
@@ -2710,8 +3256,8 @@
    "grip": 1,
    "reps": 8,
    "unit": "side",
-   "kneel_ok": true,
-   "cue": "Row, then rotate the chest open toward the working side; the other hand can support the bottom of the bell.",
+   "kneel_ok": false,
+   "cue": "Row, then open the chest and rotate toward the working side at the top.",
    "verify": false,
    "docs": {
     "setup": "Hinge or split stance, bell in one hand.",
@@ -2731,6 +3277,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "mid_back",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "rear_delts",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Rotational+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Rotational+Row+exercise+form"
@@ -2738,7 +3293,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell rotational row: show start and end positions side by side with a motion arrow. Row, then rotate the chest open toward the working side; the other hand can support the bottom of the bell."
+    "prompt": "Clean line illustration of a person doing a kettlebell rotational row: show start and end positions side by side with a motion arrow. Row, then open the chest and rotate toward the working side at the top."
    }
   },
   {
@@ -2752,6 +3307,7 @@
     "obliques"
    ],
    "secondary": [
+    "upper_back",
     "chest",
     "triceps"
    ],
@@ -2759,8 +3315,8 @@
    "mode": "grind",
    "level": 2,
    "grip": 1,
-   "reps": 8,
-   "unit": "side",
+   "reps": 16,
+   "unit": "total",
    "kneel_ok": false,
    "cue": "From a plank with one hand on the bell, row it up without the hips rotating.",
    "verify": false,
@@ -2783,6 +3339,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "chest",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Renegade+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Renegade+Row+exercise+form"
@@ -2806,6 +3372,7 @@
     "obliques"
    ],
    "secondary": [
+    "upper_back",
     "shoulders"
    ],
    "side": "uni",
@@ -2837,6 +3404,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "rear_delts",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Elevated+Plank+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Elevated+Plank+Row+exercise+form"
@@ -2855,8 +3432,8 @@
    ],
    "pattern": "pull",
    "primary": [
-    "upper_back",
-    "shoulders"
+    "shoulders",
+    "upper_back"
    ],
    "secondary": [
     "biceps"
@@ -2867,7 +3444,7 @@
    "grip": 1,
    "reps": 10,
    "unit": "total",
-   "kneel_ok": true,
+   "kneel_ok": false,
    "cue": "Row with the elbows flared wide toward shoulder height.",
    "verify": false,
    "docs": {
@@ -2889,6 +3466,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "rear_delts",
+    "mid_back"
+   ],
+   "secondary_detail": [
+    "traps",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+High+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+High+Row+exercise+form"
@@ -2938,6 +3523,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "side_delts",
+    "traps"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "biceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Upright+Row+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Upright+Row+exercise+form"
@@ -2952,8 +3545,7 @@
    "id": "pullover",
    "name": "Pullover",
    "aliases": [
-    "Kneeling Pullover",
-    "Explosive Pullover"
+    "Kneeling Pullover"
    ],
    "pattern": "pull",
    "primary": [
@@ -2991,6 +3583,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "chest"
+   ],
+   "secondary_detail": [
+    "triceps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Pullover+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Pullover+exercise+form"
@@ -3027,7 +3627,7 @@
    "docs": {
     "setup": "Stand tall, holding the bell with both hands behind your head.",
     "steps": [
-     "Pull the bell up and over your head.",
+     "Pull the bell from behind your head up and over.",
      "Bring it down and across the body toward one hip.",
      "Bring it back up overhead and behind the head.",
      "Pull it down toward the other hip. Keep alternating."
@@ -3044,6 +3644,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "lats",
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "chest",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Cross-Body+Pullover+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Cross-Body+Pullover+exercise+form"
@@ -3058,7 +3667,7 @@
    "id": "side_pull",
    "name": "Side Pull",
    "aliases": [],
-   "pattern": "flow",
+   "pattern": "pull",
    "primary": [
     "shoulders",
     "obliques"
@@ -3067,14 +3676,14 @@
     "abs",
     "forearms"
    ],
-   "side": "alt",
+   "side": "uni",
    "mode": "grind",
    "level": 2,
    "grip": 1,
-   "reps": 8,
-   "unit": "side",
-   "kneel_ok": true,
-   "cue": "Bell in both hands in front, elbows slightly bent; raise it from side to side while your body keeps facing forward.",
+   "reps": 16,
+   "unit": "total",
+   "kneel_ok": false,
+   "cue": "Creator variation; check the reference video.",
    "verify": false,
    "docs": {
     "setup": "Stand tall, holding the bell with both hands in front of you, elbows slightly bent.",
@@ -3095,6 +3704,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "side_delts",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "abs",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Side+Pull+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Side+Pull+exercise+form"
@@ -3102,7 +3720,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell side pull: show start and end positions side by side with a motion arrow. Bell in both hands in front, elbows slightly bent; raise it from side to side while your body keeps facing forward."
+    "prompt": "Clean line illustration of a person doing a kettlebell side pull: show start and end positions side by side with a motion arrow. Creator variation; check the reference video."
    }
   },
   {
@@ -3147,6 +3765,12 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "biceps"
+   ],
+   "secondary_detail": [
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Bicep+Curl+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Bicep+Curl+exercise+form"
@@ -3195,6 +3819,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary_detail": [
+    "chest"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Crush+Curl+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Crush+Curl+exercise+form"
@@ -3242,6 +3873,11 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary_detail": [],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Reverse+Curl+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Reverse+Curl+exercise+form"
@@ -3292,6 +3928,11 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary_detail": [],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Switch-Grip+Curl+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Switch-Grip+Curl+exercise+form"
@@ -3344,6 +3985,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "triceps"
+   ],
+   "secondary_detail": [
+    "abs",
+    "lats"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Tricep+Extension+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Tricep+Extension+exercise+form"
@@ -3391,6 +4039,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "traps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Front+Raise+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Front+Raise+exercise+form"
@@ -3403,9 +4058,9 @@
   },
   {
    "id": "lateral_raise",
-   "name": "Side Raise",
+   "name": "Lateral Raise",
    "aliases": [
-    "Lateral Raise",
+    "Side Raise",
     "KB Side Raise"
    ],
    "pattern": "arms",
@@ -3441,14 +4096,20 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "side_delts"
+   ],
+   "secondary_detail": [
+    "traps"
+   ],
    "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Side+Raise+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Side+Raise+exercise+form"
+    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Lateral+Raise+exercise",
+    "video": "https://www.youtube.com/results?search_query=kettlebell+Lateral+Raise+exercise+form"
    },
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell side raise: show start and end positions side by side with a motion arrow. Raise the bell out to the side up to shoulder height."
+    "prompt": "Clean line illustration of a person doing a kettlebell lateral raise: show start and end positions side by side with a motion arrow. Raise the bell out to the side up to shoulder height."
    }
   },
   {
@@ -3496,6 +4157,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "side_delts",
+    "traps"
+   ],
+   "secondary_detail": [
+    "rear_delts",
+    "abs",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Halo+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Halo+exercise+form"
@@ -3549,6 +4220,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "forearms",
+    "abs"
+   ],
+   "secondary_detail": [
+    "obliques",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Around+the+World+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Around+the+World+exercise+form"
@@ -3573,8 +4252,8 @@
     "shoulders"
    ],
    "secondary": [
-    "forearms",
-    "glutes"
+    "glutes",
+    "forearms"
    ],
    "side": "alt",
    "mode": "ballistic",
@@ -3605,6 +4284,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "glutes",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Around-the-World+Chop+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Around-the-World+Chop+exercise+form"
@@ -3661,6 +4349,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Wood+Chop+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Wood+Chop+exercise+form"
@@ -3713,6 +4409,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "lats",
+    "abs"
+   ],
+   "secondary_detail": [
+    "triceps",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Sword+Chop+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Sword+Chop+exercise+form"
@@ -3732,7 +4437,9 @@
     "obliques",
     "abs"
    ],
-   "secondary": [],
+   "secondary": [
+    "hip_flexors"
+   ],
    "side": "alt",
    "mode": "grind",
    "level": 1,
@@ -3759,6 +4466,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "hip_flexors"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Russian+Twist+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Russian+Twist+exercise+form"
@@ -3806,6 +4520,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Trunk+Twist+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Trunk+Twist+exercise+form"
@@ -3861,6 +4582,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Explosive+Rotation+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Explosive+Rotation+exercise+form"
@@ -3869,60 +4597,6 @@
     "status": "todo",
     "file": null,
     "prompt": "Clean line illustration of a person doing a kettlebell explosive rotation: show start and end positions side by side with a motion arrow. Bell upside down, weight facing out, both hands, elbows bent about 45°; rotate left and right from the core."
-   }
-  },
-  {
-   "id": "corkscrew",
-   "name": "Corkscrew",
-   "aliases": [],
-   "pattern": "hinge",
-   "primary": [
-    "glutes",
-    "hamstrings",
-    "shoulders"
-   ],
-   "secondary": [
-    "biceps",
-    "obliques",
-    "lower_back"
-   ],
-   "side": "uni",
-   "mode": "ballistic",
-   "level": 2,
-   "grip": 1,
-   "reps": 10,
-   "unit": "side",
-   "kneel_ok": true,
-   "cue": "One hand: hinge as if setting the bell down between your feet, stand up and bring it up to your ear, other hand supporting the bottom.",
-   "verify": false,
-   "docs": {
-    "setup": "Stand with feet about shoulder width, bell in one hand.",
-    "steps": [
-     "Hinge forward as if setting the bell down between your feet.",
-     "Drive the hips and stand back up.",
-     "Bring the bell up to the side of your head, by your ear.",
-     "Reach the other hand under the bell to support its bottom. Lower and repeat; switch sides."
-    ],
-    "cues": [
-     "Hinge at the hips with a flat back; this is not a squat.",
-     "Hips power the bell up.",
-     "Keep the bell close to the body as it rises.",
-     "Core tight at the top."
-    ],
-    "mistakes": [
-     "Rounding the back at the bottom.",
-     "Curling the bell up with the arm only."
-    ],
-    "status": "ok"
-   },
-   "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Corkscrew+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Corkscrew+exercise+form"
-   },
-   "illustration": {
-    "status": "todo",
-    "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell corkscrew: show start and end positions side by side with a motion arrow. One hand: hinge as if setting the bell down between your feet, stand up and bring it up to your ear, other hand supporting the bottom."
    }
   },
   {
@@ -3952,13 +4626,13 @@
    "docs": {
     "setup": "Stand tall, holding the bell upside down by the horns in front of the chest.",
     "steps": [
-     "Push the bell out and draw a large circle in front of you, like stirring a big pot.",
+     "Push the bell out and draw a full, large circle in front of you, like stirring a big pot.",
      "Keep circling outward.",
      "Switch direction for the second half of the reps."
     ],
     "cues": [
      "Core braced; the torso stays still while the arms circle.",
-     "Make the circles big but controlled.",
+     "Make full circles, big but controlled (not just a side-to-side arc).",
      "Shoulders down."
     ],
     "mistakes": [
@@ -3967,6 +4641,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "abs"
+   ],
+   "secondary_detail": [
+    "side_delts",
+    "obliques",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Orbit+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Orbit+exercise+form"
@@ -4024,6 +4707,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "biceps",
+    "glutes",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Uppercut+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Uppercut+exercise+form"
@@ -4044,12 +4736,13 @@
    "pattern": "rotation",
    "primary": [
     "obliques",
-    "shoulders",
-    "glutes"
+    "glutes",
+    "shoulders"
    ],
    "secondary": [
     "abs",
-    "quads"
+    "quads",
+    "hamstrings"
    ],
    "side": "alt",
    "mode": "ballistic",
@@ -4057,8 +4750,8 @@
    "grip": 1,
    "reps": 10,
    "unit": "total",
-   "kneel_ok": true,
-   "cue": "Bell upside down; swing it up and over your shoulder like throwing a shovel-load behind you.",
+   "kneel_ok": false,
+   "cue": "Shovel-like scoop of the bell from low on one side up across the body.",
    "verify": false,
    "docs": {
     "setup": "Stand with feet wider than shoulders, holding the bell upside down by the horns, low and outside one knee.",
@@ -4080,6 +4773,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "glutes",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "abs",
+    "quads",
+    "hamstrings"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Grave+Digger+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Grave+Digger+exercise+form"
@@ -4087,7 +4790,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell grave digger: show start and end positions side by side with a motion arrow. Bell upside down; swing it up and over your shoulder like throwing a shovel-load behind you."
+    "prompt": "Clean line illustration of a person doing a kettlebell grave digger: show start and end positions side by side with a motion arrow. Shovel-like scoop of the bell from low on one side up across the body."
    }
   },
   {
@@ -4102,6 +4805,7 @@
     "obliques"
    ],
    "secondary": [
+    "lats",
     "triceps",
     "abs"
    ],
@@ -4134,6 +4838,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "side_delts",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "lats",
+    "triceps",
+    "abs"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Rainbow+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Rainbow+exercise+form"
@@ -4163,11 +4877,11 @@
    "side": "alt",
    "mode": "ballistic",
    "level": 2,
-   "grip": 1,
+   "grip": 0,
    "reps": 20,
    "unit": "total",
-   "kneel_ok": true,
-   "cue": "Swing the bell side to side in front of you, turning your body toward each swing.",
+   "kneel_ok": false,
+   "cue": "Creator variation; check the reference video.",
    "verify": false,
    "docs": {
     "setup": "Stand with feet wider than shoulders, bell held in front of you with both hands.",
@@ -4189,6 +4903,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "glutes",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Core+Sweeper+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Core+Sweeper+exercise+form"
@@ -4196,7 +4919,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell core sweeper: show start and end positions side by side with a motion arrow. Swing the bell side to side in front of you, turning your body toward each swing."
+    "prompt": "Clean line illustration of a person doing a kettlebell core sweeper: show start and end positions side by side with a motion arrow. Creator variation; check the reference video."
    }
   },
   {
@@ -4209,6 +4932,7 @@
     "obliques"
    ],
    "secondary": [
+    "hip_flexors",
     "shoulders"
    ],
    "side": "alt",
@@ -4240,6 +4964,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "hip_flexors",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Iron+Trident+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Iron+Trident+exercise+form"
@@ -4248,59 +4980,6 @@
     "status": "todo",
     "file": null,
     "prompt": "Clean line illustration of a person doing a kettlebell iron trident: show start and end positions side by side with a motion arrow. Seated, legs apart, bell in both hands: tap it down on one side, between your legs, then the other side. Three taps is one rep."
-   }
-  },
-  {
-   "id": "hip_sweep",
-   "name": "Hip Sweep",
-   "aliases": [],
-   "pattern": "rotation",
-   "primary": [
-    "obliques",
-    "shoulders",
-    "glutes"
-   ],
-   "secondary": [
-    "abs",
-    "forearms"
-   ],
-   "side": "alt",
-   "mode": "ballistic",
-   "level": 2,
-   "grip": 1,
-   "reps": 8,
-   "unit": "side",
-   "kneel_ok": true,
-   "cue": "Two hands, bell by one hip; sweep it up across the body to above the opposite shoulder.",
-   "verify": false,
-   "docs": {
-    "setup": "Stand with feet shoulder width, holding the bell with both hands beside one hip.",
-    "steps": [
-     "Sweep the bell up across your body.",
-     "Finish above the opposite shoulder.",
-     "Bring it back down to the start hip.",
-     "Switch sides."
-    ],
-    "cues": [
-     "Rotate the torso and pivot the back foot.",
-     "Arms fairly long.",
-     "Core braced.",
-     "Control it on the way down."
-    ],
-    "mistakes": [
-     "Lifting with the arms only.",
-     "Twisting the knee."
-    ],
-    "status": "ok"
-   },
-   "references": {
-    "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Hip+Sweep+exercise",
-    "video": "https://www.youtube.com/results?search_query=kettlebell+Hip+Sweep+exercise+form"
-   },
-   "illustration": {
-    "status": "todo",
-    "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell hip sweep: show start and end positions side by side with a motion arrow. Two hands, bell by one hip; sweep it up across the body to above the opposite shoulder."
    }
   },
   {
@@ -4346,6 +5025,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "front_delts",
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "side_delts",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Carryover+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Carryover+exercise+form"
@@ -4364,10 +5052,10 @@
    "primary": [
     "obliques",
     "hamstrings",
-    "shoulders"
+    "glutes"
    ],
    "secondary": [
-    "glutes"
+    "shoulders"
    ],
    "side": "uni",
    "mode": "grind",
@@ -4398,6 +5086,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "hamstrings",
+    "side_glutes"
+   ],
+   "secondary_detail": [
+    "glutes",
+    "front_delts",
+    "side_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Windmill+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Windmill+exercise+form"
@@ -4412,14 +5110,15 @@
    "id": "sit_up",
    "name": "Kettlebell Sit-Up",
    "aliases": [
-    "Sit-Up",
-    "Crunch"
+    "Sit-Up"
    ],
    "pattern": "core",
    "primary": [
     "abs"
    ],
-   "secondary": [],
+   "secondary": [
+    "hip_flexors"
+   ],
    "side": "bi",
    "mode": "grind",
    "level": 1,
@@ -4446,6 +5145,12 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs"
+   ],
+   "secondary_detail": [
+    "hip_flexors"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Sit-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Sit-Up+exercise+form"
@@ -4462,7 +5167,8 @@
    "aliases": [],
    "pattern": "core",
    "primary": [
-    "abs"
+    "abs",
+    "hip_flexors"
    ],
    "secondary": [
     "lats"
@@ -4493,6 +5199,13 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "hip_flexors"
+   ],
+   "secondary_detail": [
+    "lats"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Leg+Raise+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Leg+Raise+exercise+form"
@@ -4511,7 +5224,8 @@
    ],
    "pattern": "core",
    "primary": [
-    "abs"
+    "abs",
+    "hip_flexors"
    ],
    "secondary": [],
    "side": "bi",
@@ -4542,6 +5256,11 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "hip_flexors"
+   ],
+   "secondary_detail": [],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Knee+Tuck+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Knee+Tuck+exercise+form"
@@ -4560,32 +5279,46 @@
    "primary": [
     "abs"
    ],
-   "secondary": [],
+   "secondary": [
+    "hip_flexors",
+    "obliques",
+    "shoulders"
+   ],
    "side": "alt",
    "mode": "grind",
    "level": 1,
    "grip": 0,
-   "reps": 10,
-   "unit": "side",
+   "reps": 20,
+   "unit": "total",
    "kneel_ok": false,
-   "cue": "On your back, bell pressed up, lower opposite arm and leg with the low back pinned.",
+   "cue": "Bell pressed up in both hands, lower one leg at a time, low back pinned.",
    "verify": false,
    "docs": {
-    "setup": "Lie on your back, bell pressed up over the chest, knees bent at 90° over the hips.",
+    "setup": "Lie on your back. Hold the bell with both hands pressed straight up over your chest. Knees bent at 90° over the hips.",
     "steps": [
-     "Lower the opposite arm and leg toward the floor.",
-     "Return and switch."
+     "Keep the bell still overhead.",
+     "Lower one leg until the heel almost touches the floor.",
+     "Bring it back and switch legs."
     ],
     "cues": [
-     "Lower back flat on the floor.",
-     "Breathe out as you extend.",
-     "Slow."
+     "Low back stays pinned to the floor.",
+     "Breathe out as the leg lowers.",
+     "Slow and controlled; the bell doesn't move."
     ],
     "mistakes": [
-     "Arching the back."
+     "Arching the lower back.",
+     "Letting the bell drift toward the face."
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs"
+   ],
+   "secondary_detail": [
+    "hip_flexors",
+    "obliques",
+    "front_delts"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Dead+Bug+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Dead+Bug+exercise+form"
@@ -4593,7 +5326,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell dead bug: show start and end positions side by side with a motion arrow. On your back, bell pressed up, lower opposite arm and leg with the low back pinned."
+    "prompt": "Clean line illustration of a person doing a kettlebell dead bug: show start and end positions side by side with a motion arrow. Bell pressed up in both hands, lower one leg at a time, low back pinned."
    }
   },
   {
@@ -4606,14 +5339,15 @@
     "obliques"
    ],
    "secondary": [
-    "shoulders"
+    "shoulders",
+    "lats"
    ],
    "side": "alt",
    "mode": "grind",
    "level": 2,
    "grip": 1,
-   "reps": 10,
-   "unit": "side",
+   "reps": 20,
+   "unit": "total",
    "kneel_ok": false,
    "cue": "In a plank, drag the bell under your body to the other side without the hips moving.",
    "verify": false,
@@ -4633,6 +5367,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "front_delts",
+    "lats"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Plank+Pull-Through+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Plank+Pull-Through+exercise+form"
@@ -4649,10 +5391,11 @@
    "aliases": [],
    "pattern": "core",
    "primary": [
-    "abs",
-    "quads"
+    "hip_flexors",
+    "abs"
    ],
    "secondary": [
+    "quads",
     "glutes"
    ],
    "side": "alt",
@@ -4661,8 +5404,8 @@
    "grip": 0,
    "reps": 10,
    "unit": "total",
-   "kneel_ok": true,
-   "cue": "Drive one knee up toward your chest; often paired with a goblet squat, driving a knee up on the way out of each squat.",
+   "kneel_ok": false,
+   "cue": "Bell at the chest or overhead, drive one knee up toward it.",
    "verify": false,
    "docs": {
     "setup": "Stand tall with the bell at the chest (goblet hold).",
@@ -4682,6 +5425,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "hip_flexors",
+    "abs"
+   ],
+   "secondary_detail": [
+    "quads",
+    "side_glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Knee+Drive+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Knee+Drive+exercise+form"
@@ -4689,7 +5440,7 @@
    "illustration": {
     "status": "todo",
     "file": null,
-    "prompt": "Clean line illustration of a person doing a kettlebell knee drive: show start and end positions side by side with a motion arrow. Drive one knee up toward your chest; often paired with a goblet squat, driving a knee up on the way out of each squat."
+    "prompt": "Clean line illustration of a person doing a kettlebell knee drive: show start and end positions side by side with a motion arrow. Bell at the chest or overhead, drive one knee up toward it."
    }
   },
   {
@@ -4732,6 +5483,12 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "calves"
+   ],
+   "secondary_detail": [
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Calf+Raise+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Calf+Raise+exercise+form"
@@ -4784,6 +5541,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary_detail": [
+    "hamstrings"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Goblet+Jump+Squat+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Goblet+Jump+Squat+exercise+form"
@@ -4804,8 +5569,9 @@
     "abs"
    ],
    "secondary": [
-    "forearms",
-    "glutes"
+    "hip_flexors",
+    "glutes",
+    "forearms"
    ],
    "side": "uni",
    "mode": "hold",
@@ -4832,6 +5598,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "abs"
+   ],
+   "secondary_detail": [
+    "hip_flexors",
+    "side_glutes",
+    "forearms"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Suitcase+March+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Suitcase+March+exercise+form"
@@ -4852,7 +5627,8 @@
     "forearms"
    ],
    "secondary": [
-    "upper_back"
+    "upper_back",
+    "glutes"
    ],
    "side": "uni",
    "mode": "hold",
@@ -4878,6 +5654,14 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "obliques",
+    "forearms"
+   ],
+   "secondary_detail": [
+    "traps",
+    "side_glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Suitcase+Carry+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Suitcase+Carry+exercise+form"
@@ -4899,7 +5683,8 @@
    ],
    "secondary": [
     "upper_back",
-    "biceps"
+    "biceps",
+    "glutes"
    ],
    "side": "uni",
    "mode": "hold",
@@ -4925,6 +5710,15 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "obliques"
+   ],
+   "secondary_detail": [
+    "mid_back",
+    "biceps",
+    "side_glutes"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Rack+Carry+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Rack+Carry+exercise+form"
@@ -4961,17 +5755,19 @@
    "cue": "Floor to standing with the bell locked overhead; eyes on the bell throughout.",
    "verify": false,
    "docs": {
-    "setup": "Lie on your back, bell pressed up in one hand, same-side knee bent.",
+    "setup": "Lie on your back with the bell pressed up in one hand, same-side knee bent, other leg and arm out at 45°.",
     "steps": [
-     "Roll to the opposite elbow, then hand.",
+     "Roll to the opposite elbow, then press up onto that hand.",
      "Bridge the hips up.",
-     "Sweep the straight leg under into a half-kneel.",
-     "Stand up. Reverse every step to return to the floor."
+     "Sweep the straight leg back under you and place that knee on the floor (half-kneel).",
+     "Lift the hand off the floor so the torso is upright.",
+     "Turn the back leg in line (windshield wiper) and stand up.",
+     "Reverse every step to return to the floor."
     ],
     "cues": [
      "Eyes on the bell the whole time.",
      "Arm locked and vertical.",
-     "Go slowly; learn without weight first."
+     "Go slowly; learn the steps without weight first."
     ],
     "mistakes": [
      "Bending the arm.",
@@ -4979,6 +5775,16 @@
     ],
     "status": "ok"
    },
+   "primary_detail": [
+    "abs",
+    "obliques",
+    "front_delts"
+   ],
+   "secondary_detail": [
+    "glutes",
+    "side_glutes",
+    "triceps"
+   ],
    "references": {
     "images": "https://www.google.com/search?tbm=isch&q=kettlebell+Turkish+Get-Up+exercise",
     "video": "https://www.youtube.com/results?search_query=kettlebell+Turkish+Get-Up+exercise+form"
@@ -5577,7 +6383,7 @@
        "mods": []
       },
       {
-       "move": "hip_sweep",
+       "move": "wood_chop",
        "mods": []
       }
      ]
@@ -6970,7 +7776,7 @@
      "unit": "side",
      "steps": [
       {
-       "move": "high_swing_rot",
+       "move": "high_swing_1a",
        "mods": []
       }
      ]
@@ -7105,20 +7911,9 @@
    },
    "bell_kg": 16,
    "rounds_done": null,
-   "note": null,
+   "note": "Original opened with 12/side Corkscrews (removed from the library)",
    "finisher": null,
    "items": [
-    {
-     "reps": 12,
-     "reps_max": null,
-     "unit": "side",
-     "steps": [
-      {
-       "move": "corkscrew",
-       "mods": []
-      }
-     ]
-    },
     {
      "reps": 15,
      "reps_max": null,
@@ -7591,7 +8386,7 @@
    },
    "bell_kg": 16,
    "rounds_done": null,
-   "note": null,
+   "note": "Original included 12/side Corkscrews (removed from the library)",
    "finisher": null,
    "items": [
     {
@@ -7616,17 +8411,6 @@
      "steps": [
       {
        "move": "crush_grip_press",
-       "mods": []
-      }
-     ]
-    },
-    {
-     "reps": 12,
-     "reps_max": null,
-     "unit": "side",
-     "steps": [
-      {
-       "move": "corkscrew",
        "mods": []
       }
      ]
@@ -8089,20 +8873,9 @@
    },
    "bell_kg": null,
    "rounds_done": 7,
-   "note": null,
+   "note": "Original opened with 10/side Corkscrews (removed from the library)",
    "finisher": null,
    "items": [
-    {
-     "reps": 10,
-     "reps_max": null,
-     "unit": "side",
-     "steps": [
-      {
-       "move": "corkscrew",
-       "mods": []
-      }
-     ]
-    },
     {
      "reps": 20,
      "reps_max": null,
@@ -8632,7 +9405,7 @@
    },
    "bell_kg": null,
    "rounds_done": null,
-   "note": null,
+   "note": "Original was Corkscrews → Presses (Corkscrew removed from the library)",
    "finisher": null,
    "items": [
     {
@@ -8640,10 +9413,6 @@
      "reps_max": null,
      "unit": "side",
      "steps": [
-      {
-       "move": "corkscrew",
-       "mods": []
-      },
       {
        "move": "shoulder_press",
        "mods": []

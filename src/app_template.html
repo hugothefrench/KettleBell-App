@@ -358,6 +358,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 
 // ---------- helpers ----------
 const CAT = { hinge: 'lower', squat: 'lower', lunge: 'lower', push_v: 'push', push_h: 'push', pull: 'pull', arms: 'arms', rotation: 'core', core: 'core', flow: 'core', carry: 'core', getup: 'core' };
+const MD = D.muscle_detail || {};
+const mName = t => (MD[t] && MD[t].label) || D.muscles[t] || t;
+const primD = m => m.primary_detail || m.primary;
+const secD = m => m.secondary_detail || m.secondary;
 const patPill = p => `<span class="pill cat" data-cat="${CAT[p]}">${D.patterns[p].label}</span>`;
 const FLOOR = new Set(['floor_press','side_to_side_chest_press','reverse_grip_chest_press','seated_chest_press','pullover','iron_trident','pushup','kb_pushup','crush_grip_pushup','offset_pushup','pushup_pull_through','renegade_row','plank_row','sit_up','leg_raise','knee_tuck','dead_bug','plank_pull_through','russian_twist','glute_bridge','turkish_get_up']);
 const POST = new Set(['plus_rotation','to_hips']);
@@ -372,7 +376,7 @@ function stepName(st){
 }
 function repsLabel(it){
   const r = it.reps_max ? `${it.reps}–${it.reps_max}` : it.reps;
-  return it.unit === 'side' ? `${r}/side` : it.unit === 'dir' ? `${r}/dir` : it.unit === 'sec' ? `${r}s` : `${r}`;
+  return it.unit === 'side' ? `${r}/side` : it.unit === 'dir' ? `${r} each way` : it.unit === 'sec' ? `${r}s` : `${r}`;
 }
 function itemInfo(it){
   const ms = it.steps.map(s => MV[s.move]);
@@ -546,7 +550,7 @@ function renderSwap(){
     const pats = c.info.pats.filter((v, n, a) => a.indexOf(v) === n).map(patPill).join('') + (c.combo ? '<span class="pill hot">Chain</span>' : '');
     return `<li><button class="opt" data-opt="${k}" role="radio" aria-checked="false">
       <span class="opt-main"><span class="opt-name">${esc(c.it.steps.map(stepName).join(' → '))}</span>
-      <span class="opt-mus">${[...c.info.prim].map(m => D.muscles[m]).join(' · ')}</span><span class="tags">${pats}</span></span>
+      <span class="opt-mus">${[...new Set(c.info.ms.flatMap(primD))].map(mName).join(' · ')}</span><span class="tags">${pats}</span></span>
       <span class="opt-reps">${repsLabel(c.it)}</span></button></li>`;
   }).join('') : '<li><p class="empty">No other moves fit this workout\'s rules. Try changing Settings.</p></li>';
   swapState.pick = null; $('#s-ok').disabled = true;
@@ -581,6 +585,7 @@ const FRONT_M = [ // [muscle, left-side path, mirror?]
   ['abs', 'M89,114 L111,114 C113,140 114,160 113,182 C108,194 92,194 87,182 C86,160 87,140 89,114Z', false],
   ['quads', 'M70,206 C62,232 62,264 71,290 C79,295 88,293 92,286 C96,262 96,232 92,208 C86,201 76,201 70,206Z', true],
   ['adductors', 'M94,204 C100,214 100,238 98,258 C93,246 91,222 94,204Z', true],
+  ['hip_flexors', 'M77,186 C81,183 87,185 91,191 C92,197 91,203 89,207 C83,204 78,197 77,186Z', true],
 ];
 const FRONT_LINES = 'M100,116 L100,186 M89,136 L111,136 M88,158 L112,158 M70,300 C74,312 74,330 70,350';
 const BACK_M = [
@@ -618,8 +623,8 @@ function renderMap(){
 const PRESETS = {
   all: { label: 'All', set: [] },
   upper: { label: 'Upper', set: ['shoulders','chest','biceps','triceps','forearms','upper_back','lats'] },
-  lower: { label: 'Lower', set: ['glutes','quads','hamstrings','adductors','calves'] },
-  core: { label: 'Core', set: ['abs','obliques','lower_back'] },
+  lower: { label: 'Lower', set: ['glutes','quads','hamstrings','adductors','calves','hip_flexors'] },
+  core: { label: 'Core', set: ['abs','obliques','lower_back','hip_flexors'] },
   full: { label: 'Full body', set: Object.keys(D.muscles) },
 };
 let built = false;
@@ -689,14 +694,14 @@ function showMove(id){
     <div><h3>How to do it</h3><ol style="margin:4px 0 0;padding-left:20px">${m.docs.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
     <div><h3>Coach's cues</h3><ul style="margin:4px 0 0;padding-left:20px">${m.docs.cues.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div><h3>Common mistakes</h3><ul style="margin:4px 0 0;padding-left:20px">${m.docs.mistakes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <p class="small"><b>Main:</b> ${m.primary.map(x => D.muscles[x]).join(', ')}${m.secondary.length ? `<br><b>Also:</b> ${m.secondary.map(x => D.muscles[x]).join(', ')}` : ''}</p>
+    <p class="small"><b>Main:</b> ${primD(m).map(mName).join(', ')}${secD(m).length ? `<br><b>Also:</b> ${secD(m).map(mName).join(', ')}` : ''}</p>
     ${m.aliases.length ? `<p class="small muted">Also called: ${esc(m.aliases.join(', '))}</p>` : ''}</div>`;
   try { $('#dlg').showModal(); } catch(e) { $('#dlg').setAttribute('open', ''); }
 }
 
 // ---------- rep editor ----------
 let repEdit = null;
-const UNIT_TXT = { side: 'per side', dir: 'per direction', sec: 'seconds', total: 'reps' };
+const UNIT_TXT = { side: 'per side', dir: 'each direction', sec: 'seconds', total: 'reps' };
 function bindReps(root){ root.querySelectorAll('[data-reps]').forEach(b => b.addEventListener('click', () => openReps(b.dataset.ctx, +b.dataset.reps))); }
 function openReps(ctx, idx){
   const w = ctx === 'build' ? current : timerW, it = w.items[idx];
@@ -774,11 +779,11 @@ let pf = 'all';
 function renderLib(){
   const q = $('#q').value.trim().toLowerCase();
   const list = D.movements.filter(m => (pf === 'all' || m.pattern === pf) &&
-    (!q || (m.name + ' ' + m.aliases.join(' ') + ' ' + m.primary.join(' ')).toLowerCase().includes(q)));
+    (!q || (m.name + ' ' + m.aliases.join(' ') + ' ' + m.primary.join(' ') + ' ' + primD(m).map(mName).join(' ')).toLowerCase().includes(q)));
   $('#lib-count').textContent = `${list.length} of ${D.movements.length} movements · tap one for how-to and muscles`;
   $('#lib').innerHTML = list.map(m => `<div class="card mv"><div style="display:grid;gap:6px">
       <div class="row between"><button class="linkish mvname" data-mv="${m.id}">${esc(m.name)}</button><span class="dots" title="Difficulty ${m.level} of 3">${'●'.repeat(m.level)}<span class="muted">${'●'.repeat(3 - m.level)}</span></span></div>
-      <div class="tags">${patPill(m.pattern)}${m.primary.map(x => `<span class="pill hot">${D.muscles[x]}</span>`).join('')}${m.docs.status === 'confirm' ? '<span class="pill warn">needs confirming</span>' : ''}</div>
+      <div class="tags">${patPill(m.pattern)}${primD(m).map(x => `<span class="pill hot">${mName(x)}</span>`).join('')}${m.docs.status === 'confirm' ? '<span class="pill warn">needs confirming</span>' : ''}</div>
       <p class="small muted">${esc(m.cue)}</p>
       ${usedIn[m.id] ? `<p class="small muted">In ${usedIn[m.id]} sample workout${usedIn[m.id] > 1 ? 's' : ''}</p>` : ''}
       ${illus(m)}

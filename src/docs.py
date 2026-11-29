@@ -30,7 +30,7 @@ d("swing_h2h","One-arm swing setup.",
   ["Only switch at the float point, never while the bell is pulling down.","Keep your eyes on the handle during the switch.",
    "Same hip snap and glute squeeze every rep.","Start light and practise the switch slowly."],
   ["Switching too early or late and fumbling the catch.","Letting the bell drift wide of the body."])
-d("high_swing_rot","One-arm swing setup.",
+d("high_swing_1a","One-arm swing setup.",
   ["Swing one-handed with a stronger hip drive so the bell rises above chest height.",
    "At the top, rotate your torso toward the working arm, pivoting the opposite foot.",
    "Rotate back to square as the bell drops and hike it back."],
@@ -487,7 +487,7 @@ d("side_pull","Stand tall, holding the bell with both hands in front of you, elb
   ["Raise the bell to one side.","Bring it back through the centre and raise it to the other side.","Your body keeps facing forward the whole time."],
   ["Hips and chest stay square to the front.","Elbows keep the same slight bend.","Core resists the rotation.","Slow and controlled."],
   ["Turning the torso with the bell.","Swinging the bell."])
-d("high_swing_rot","Same setup as the one-arm swing.",
+d("high_swing_1a","Same setup as the one-arm swing.",
   ["Hike the bell back with one hand.","Snap the hips harder so the bell rises above chest height.","Let it drop back into the next swing.","Finish the reps, then switch hands."],
   ["Hips power the bell; the arm only guides it.","Square shoulders.","Brace hard at the top.","Exhale sharply at the top."],
   ["Lifting with the shoulder.","Leaning back at the top."])
@@ -547,3 +547,43 @@ d("knee_drive","Stand tall with the bell at the chest (goblet hold).",
   ["Drive one knee up toward the bell.","Lower the foot and drive the other knee.","In a combo like Goblet Squat → Knee Drive: squat, and on the way up drive one knee up; alternate legs each rep."],
   ["Stay tall; don't lean back.","Brace your core as the knee comes up.","Controlled, not stomping."],
   ["Leaning back to get the knee higher.","Losing balance from rushing."])
+
+# ======== round 3: Hugo's audit (29 Nov 2026) ========
+_d = DOCS["dead_clean"]; _d["steps"][2] = "Roll it into the rack position: elbow tucked, bell resting on the forearm and chest."
+DOCS["glute_bridge"]["setup"] = "Lie on your back, knees bent, feet flat. Bell resting on your hips, held with both hands. For the elevated version, put your feet on a bench or couch."
+DOCS["thruster"]["setup"] = "Hold the bell by the horns at your chest with both hands, feet shoulder width."
+d("reverse_lunge_swing","Stand tall, bell in both hands in front of the hips.",
+  ["Step back into a reverse lunge.","As you lower, swing the bell to the outside of the front knee.",
+   "Drive through the front foot to stand, bringing the bell back to the centre.","Alternate legs; the bell always goes to the outside of the front knee."],
+  ["Torso stays tall in the lunge.","Front knee stays over the foot.","The core resists the bell pulling you sideways.","Smooth rhythm, no rushing."],
+  ["Leaning toward the bell.","Front knee collapsing inward."])
+d("crush_grip_pushup","No kettlebell needed. High plank with your hands close together under your chest.",
+  ["Squeeze the hands toward each other, as if crushing the floor inward.","Lower your chest to your hands, elbows tucked to the ribs.","Push back up, keeping the squeeze."],
+  ["Constant inward squeeze = more chest and triceps.","Elbows stay tucked.","Body in one straight line: glutes and abs tight."],
+  ["Flaring the elbows.","Letting the hips sag."])
+d("kb_pushup","Bell upright on the floor under your chest. Both hands on the handle, in a high plank.",
+  ["Lower your chest toward your hands, elbows close to the body.","Push back up."],
+  ["Grip the handle firmly and keep the bell from wobbling or tipping.","Tight plank: glutes and abs squeezed.","Slow and controlled; this is a close-grip push-up, so the triceps work hard."],
+  ["Bell wobbling or tipping.","Hips sagging."])
+d("side_to_side_chest_press","Stand tall, holding the bell upside down by the horns at the chest.",
+  ["Start with the bell near the left shoulder.","Push it outward and forward in an arc in front of you.","Finish near the right shoulder.","Arc back to the left. Unlike the Orbit, it travels between the shoulders and doesn't go all the way round."],
+  ["Front shoulders move the bell; keep the arms pushing out through the arc.","Core tight, hips and torso stay still.","Smooth, controlled arc.","Shoulders down, away from the ears."],
+  ["Leaning or swaying with the bell.","Letting the arc get small and lazy."])
+d("orbit","Stand tall, holding the bell upside down by the horns in front of the chest.",
+  ["Push the bell out and draw a full, large circle in front of you, like stirring a big pot.","Keep circling outward.","Switch direction for the second half of the reps."],
+  ["Core braced; the torso stays still while the arms circle.","Make full circles, big but controlled (not just a side-to-side arc).","Shoulders down."],
+  ["Swaying the hips.","Making the circles tiny."])
+DOCS["cross_body_pullover"]["steps"][0] = "Pull the bell from behind your head up and over."
+d("dead_bug","Lie on your back. Hold the bell with both hands pressed straight up over your chest. Knees bent at 90° over the hips.",
+  ["Keep the bell still overhead.","Lower one leg until the heel almost touches the floor.","Bring it back and switch legs."],
+  ["Low back stays pinned to the floor.","Breathe out as the leg lowers.","Slow and controlled; the bell doesn't move."],
+  ["Arching the lower back.","Letting the bell drift toward the face."])
+d("figure_8","Feet slightly wider than hip width. Half-squat hinge with a flat back and chest up, bell in one hand.",
+  ["Pass the bell between your legs from front to back.","Take it with the other hand behind the leg.","Bring it around the outside of that leg and pass it back through.","Keep tracing a figure-eight."],
+  ["Hips drive the bell; arms just guide it like a pendulum.","Stay in the hinge with a flat back the whole time.","Chest up, soft knees.","Smooth, rhythmic passes."],
+  ["Standing too upright: no room for the bell between the legs.","Narrow stance.","Rounding the back."])
+d("turkish_get_up","Lie on your back with the bell pressed up in one hand, same-side knee bent, other leg and arm out at 45°.",
+  ["Roll to the opposite elbow, then press up onto that hand.","Bridge the hips up.","Sweep the straight leg back under you and place that knee on the floor (half-kneel).",
+   "Lift the hand off the floor so the torso is upright.","Turn the back leg in line (windshield wiper) and stand up.","Reverse every step to return to the floor."],
+  ["Eyes on the bell the whole time.","Arm locked and vertical.","Go slowly; learn the steps without weight first."],
+  ["Bending the arm.","Rushing the steps."])

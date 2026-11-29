@@ -1,0 +1,1066 @@
+{
+ "source": "Hugo audit 29 Nov 2026 (kettlebell_moves_audit_reviewed.xlsx)",
+ "tags": {
+  "front_delts": {
+   "label": "Front delts",
+   "zone": "shoulders"
+  },
+  "side_delts": {
+   "label": "Side delts",
+   "zone": "shoulders"
+  },
+  "rear_delts": {
+   "label": "Rear delts",
+   "zone": "shoulders"
+  },
+  "traps": {
+   "label": "Traps",
+   "zone": "upper_back"
+  },
+  "mid_back": {
+   "label": "Mid back",
+   "zone": "upper_back"
+  },
+  "lats": {
+   "label": "Lats",
+   "zone": "lats"
+  },
+  "lower_back": {
+   "label": "Lower back",
+   "zone": "lower_back"
+  },
+  "chest": {
+   "label": "Chest",
+   "zone": "chest"
+  },
+  "biceps": {
+   "label": "Biceps",
+   "zone": "biceps"
+  },
+  "triceps": {
+   "label": "Triceps",
+   "zone": "triceps"
+  },
+  "forearms": {
+   "label": "Forearms & grip",
+   "zone": "forearms"
+  },
+  "abs": {
+   "label": "Abs",
+   "zone": "abs"
+  },
+  "obliques": {
+   "label": "Obliques",
+   "zone": "obliques"
+  },
+  "hip_flexors": {
+   "label": "Hip flexors",
+   "zone": "hip_flexors"
+  },
+  "glutes": {
+   "label": "Glutes",
+   "zone": "glutes"
+  },
+  "side_glutes": {
+   "label": "Side glutes",
+   "zone": "glutes"
+  },
+  "hamstrings": {
+   "label": "Hamstrings",
+   "zone": "hamstrings"
+  },
+  "quads": {
+   "label": "Quads",
+   "zone": "quads"
+  },
+  "adductors": {
+   "label": "Adductors",
+   "zone": "adductors"
+  },
+  "calves": {
+   "label": "Calves",
+   "zone": "calves"
+  }
+ },
+ "moves": {
+  "atlas_swing": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "obliques"
+   ],
+   "secondary": [
+    "quads",
+    "side_glutes",
+    "front_delts",
+    "forearms"
+   ]
+  },
+  "clean": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lats",
+    "traps",
+    "biceps",
+    "forearms",
+    "abs"
+   ]
+  },
+  "dead_clean": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "traps",
+    "lats",
+    "forearms"
+   ]
+  },
+  "deadlift": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "lower_back",
+    "lats",
+    "forearms"
+   ]
+  },
+  "glute_bridge": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "abs"
+   ]
+  },
+  "swing_h2h": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "obliques",
+    "lats",
+    "forearms"
+   ]
+  },
+  "swing_1a": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "obliques",
+    "lower_back",
+    "lats",
+    "forearms"
+   ]
+  },
+  "rdl": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "woodchop_swing": {
+   "primary": [
+    "glutes",
+    "obliques"
+   ],
+   "secondary": [
+    "hamstrings",
+    "front_delts",
+    "abs"
+   ]
+  },
+  "sl_rdl": {
+   "primary": [
+    "hamstrings",
+    "glutes",
+    "side_glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "obliques"
+   ]
+  },
+  "snatch": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "front_delts"
+   ],
+   "secondary": [
+    "traps",
+    "rear_delts",
+    "forearms",
+    "obliques"
+   ]
+  },
+  "suitcase_deadlift": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "obliques"
+   ],
+   "secondary": [
+    "side_glutes",
+    "quads",
+    "forearms"
+   ]
+  },
+  "swing": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "lats",
+    "abs",
+    "forearms"
+   ]
+  },
+  "calf_raise": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "cossack_squat": {
+   "primary": [
+    "adductors",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "side_glutes"
+   ]
+  },
+  "rack_squat": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "abs",
+    "obliques"
+   ]
+  },
+  "jump_squat": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings"
+   ]
+  },
+  "goblet_squat": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "abs",
+    "mid_back"
+   ]
+  },
+  "sumo_squat": {
+   "primary": [
+    "quads",
+    "adductors",
+    "glutes"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "thruster": {
+   "primary": [
+    "quads",
+    "glutes",
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  "lateral_lunge": {
+   "primary": [
+    "adductors",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "side_glutes"
+   ]
+  },
+  "pivot_lunge": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "side_glutes",
+    "obliques"
+   ]
+  },
+  "reverse_lunge": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "side_glutes",
+    "abs"
+   ]
+  },
+  "reverse_lunge_swing": {
+   "primary": [
+    "glutes",
+    "quads",
+    "obliques"
+   ],
+   "secondary": [
+    "hamstrings",
+    "front_delts",
+    "forearms"
+   ]
+  },
+  "split_squat": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "side_glutes",
+    "abs"
+   ]
+  },
+  "bottoms_up_press": {
+   "primary": [
+    "front_delts",
+    "forearms"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  "offset_press": {
+   "primary": [
+    "front_delts",
+    "triceps"
+   ],
+   "secondary": [
+    "forearms",
+    "abs"
+   ]
+  },
+  "push_press": {
+   "primary": [
+    "front_delts",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "calves",
+    "abs"
+   ]
+  },
+  "shoulder_press": {
+   "primary": [
+    "front_delts",
+    "triceps"
+   ],
+   "secondary": [
+    "side_delts",
+    "traps",
+    "abs"
+   ]
+  },
+  "seated_chest_press": {
+   "primary": [
+    "chest",
+    "front_delts",
+    "triceps"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  "floor_press": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delts"
+   ]
+  },
+  "crush_grip_press": {
+   "primary": [
+    "chest",
+    "front_delts",
+    "triceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "crush_grip_pushup": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delts",
+    "abs"
+   ]
+  },
+  "horizontal_twist_press": {
+   "primary": [
+    "obliques",
+    "chest",
+    "front_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  "kb_pushup": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delts",
+    "abs",
+    "forearms"
+   ]
+  },
+  "offset_pushup": {
+   "primary": [
+    "chest",
+    "triceps",
+    "obliques"
+   ],
+   "secondary": [
+    "front_delts",
+    "abs"
+   ]
+  },
+  "press_out": {
+   "primary": [
+    "front_delts",
+    "chest"
+   ],
+   "secondary": [
+    "abs",
+    "triceps"
+   ]
+  },
+  "pushup": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delts",
+    "abs"
+   ]
+  },
+  "pushup_pull_through": {
+   "primary": [
+    "chest",
+    "triceps",
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "lats",
+    "front_delts"
+   ]
+  },
+  "reverse_grip_chest_press": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "biceps",
+    "front_delts"
+   ]
+  },
+  "side_to_side_chest_press": {
+   "primary": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary": [
+    "chest",
+    "abs",
+    "obliques",
+    "triceps"
+   ]
+  },
+  "ballistic_row": {
+   "primary": [
+    "lats",
+    "mid_back"
+   ],
+   "secondary": [
+    "rear_delts",
+    "glutes",
+    "hamstrings",
+    "forearms"
+   ]
+  },
+  "ballistic_upright_row": {
+   "primary": [
+    "side_delts",
+    "traps"
+   ],
+   "secondary": [
+    "front_delts",
+    "obliques",
+    "biceps"
+   ]
+  },
+  "cross_body_high_pull": {
+   "primary": [
+    "rear_delts",
+    "traps",
+    "obliques"
+   ],
+   "secondary": [
+    "mid_back",
+    "lats",
+    "biceps"
+   ]
+  },
+  "cross_body_pullover": {
+   "primary": [
+    "lats",
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "chest",
+    "triceps"
+   ]
+  },
+  "cross_body_row": {
+   "primary": [
+    "lats",
+    "mid_back",
+    "obliques"
+   ],
+   "secondary": [
+    "rear_delts",
+    "biceps"
+   ]
+  },
+  "plank_row": {
+   "primary": [
+    "lats",
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "mid_back",
+    "rear_delts",
+    "front_delts"
+   ]
+  },
+  "high_pull": {
+   "primary": [
+    "rear_delts",
+    "traps",
+    "glutes"
+   ],
+   "secondary": [
+    "mid_back",
+    "hamstrings",
+    "forearms"
+   ]
+  },
+  "high_row": {
+   "primary": [
+    "rear_delts",
+    "mid_back"
+   ],
+   "secondary": [
+    "traps",
+    "biceps"
+   ]
+  },
+  "row": {
+   "primary": [
+    "lats",
+    "mid_back"
+   ],
+   "secondary": [
+    "rear_delts",
+    "biceps",
+    "forearms"
+   ]
+  },
+  "pullover": {
+   "primary": [
+    "lats",
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  "renegade_row": {
+   "primary": [
+    "lats",
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "mid_back",
+    "chest",
+    "triceps"
+   ]
+  },
+  "rotational_high_pull": {
+   "primary": [
+    "rear_delts",
+    "obliques",
+    "glutes"
+   ],
+   "secondary": [
+    "traps",
+    "mid_back",
+    "forearms"
+   ]
+  },
+  "rotational_row": {
+   "primary": [
+    "lats",
+    "mid_back",
+    "obliques"
+   ],
+   "secondary": [
+    "rear_delts",
+    "biceps"
+   ]
+  },
+  "high_pull_1a": {
+   "primary": [
+    "rear_delts",
+    "traps",
+    "glutes"
+   ],
+   "secondary": [
+    "mid_back",
+    "hamstrings",
+    "obliques",
+    "forearms"
+   ]
+  },
+  "upright_row": {
+   "primary": [
+    "side_delts",
+    "traps"
+   ],
+   "secondary": [
+    "front_delts",
+    "biceps"
+   ]
+  },
+  "bicep_curl": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "crush_curl": {
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [
+    "chest"
+   ]
+  },
+  "front_raise": {
+   "primary": [
+    "front_delts"
+   ],
+   "secondary": [
+    "traps",
+    "abs"
+   ]
+  },
+  "reverse_curl": {
+   "primary": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary": []
+  },
+  "lateral_raise": {
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "switch_grip_curl": {
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": []
+  },
+  "tricep_extension": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "abs",
+    "lats"
+   ]
+  },
+  "atw_chop": {
+   "primary": [
+    "obliques",
+    "abs",
+    "front_delts"
+   ],
+   "secondary": [
+    "glutes",
+    "forearms"
+   ]
+  },
+  "core_sweeper": {
+   "primary": [
+    "obliques",
+    "abs",
+    "front_delts"
+   ],
+   "secondary": [
+    "glutes",
+    "forearms"
+   ]
+  },
+  "explosive_rotation": {
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "front_delts"
+   ]
+  },
+  "grave_digger": {
+   "primary": [
+    "obliques",
+    "glutes",
+    "front_delts"
+   ],
+   "secondary": [
+    "abs",
+    "quads",
+    "hamstrings"
+   ]
+  },
+  "russian_twist": {
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "trunk_twist": {
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "front_delts"
+   ]
+  },
+  "uppercut": {
+   "primary": [
+    "obliques",
+    "front_delts"
+   ],
+   "secondary": [
+    "biceps",
+    "glutes",
+    "abs"
+   ]
+  },
+  "windmill": {
+   "primary": [
+    "obliques",
+    "hamstrings",
+    "side_glutes"
+   ],
+   "secondary": [
+    "glutes",
+    "front_delts",
+    "side_delts"
+   ]
+  },
+  "wood_chop": {
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "front_delts",
+    "glutes"
+   ]
+  },
+  "dead_bug": {
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "obliques",
+    "front_delts"
+   ]
+  },
+  "iron_trident": {
+   "primary": [
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "front_delts"
+   ]
+  },
+  "sit_up": {
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "knee_drive": {
+   "primary": [
+    "hip_flexors",
+    "abs"
+   ],
+   "secondary": [
+    "quads",
+    "side_glutes"
+   ]
+  },
+  "knee_tuck": {
+   "primary": [
+    "abs",
+    "hip_flexors"
+   ],
+   "secondary": []
+  },
+  "leg_raise": {
+   "primary": [
+    "abs",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "lats"
+   ]
+  },
+  "plank_pull_through": {
+   "primary": [
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "front_delts",
+    "lats"
+   ]
+  },
+  "around_the_world": {
+   "primary": [
+    "forearms",
+    "abs"
+   ],
+   "secondary": [
+    "obliques",
+    "front_delts"
+   ]
+  },
+  "carryover": {
+   "primary": [
+    "front_delts",
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "side_delts",
+    "triceps"
+   ]
+  },
+  "figure_8": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "forearms"
+   ],
+   "secondary": [
+    "abs",
+    "obliques",
+    "front_delts",
+    "quads"
+   ]
+  },
+  "halo": {
+   "primary": [
+    "front_delts",
+    "side_delts",
+    "traps"
+   ],
+   "secondary": [
+    "rear_delts",
+    "abs",
+    "triceps"
+   ]
+  },
+  "orbit": {
+   "primary": [
+    "front_delts",
+    "abs"
+   ],
+   "secondary": [
+    "side_delts",
+    "obliques",
+    "forearms"
+   ]
+  },
+  "rainbow": {
+   "primary": [
+    "front_delts",
+    "side_delts",
+    "obliques"
+   ],
+   "secondary": [
+    "lats",
+    "triceps",
+    "abs"
+   ]
+  },
+  "side_pull": {
+   "primary": [
+    "side_delts",
+    "obliques"
+   ],
+   "secondary": [
+    "front_delts",
+    "abs",
+    "forearms"
+   ]
+  },
+  "sword_chop": {
+   "primary": [
+    "front_delts",
+    "lats",
+    "abs"
+   ],
+   "secondary": [
+    "triceps",
+    "forearms"
+   ]
+  },
+  "rack_carry": {
+   "primary": [
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "mid_back",
+    "biceps",
+    "side_glutes"
+   ]
+  },
+  "suitcase_carry": {
+   "primary": [
+    "obliques",
+    "forearms"
+   ],
+   "secondary": [
+    "traps",
+    "side_glutes"
+   ]
+  },
+  "suitcase_march": {
+   "primary": [
+    "obliques",
+    "abs"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "side_glutes",
+    "forearms"
+   ]
+  },
+  "turkish_get_up": {
+   "primary": [
+    "abs",
+    "obliques",
+    "front_delts"
+   ],
+   "secondary": [
+    "glutes",
+    "side_glutes",
+    "triceps"
+   ]
+  },
+  "high_swing_1a": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "front_delts",
+    "obliques",
+    "lats",
+    "forearms"
+   ]
+  }
+ }
+}
