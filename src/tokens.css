@@ -1,0 +1,59 @@
+/* ==========================================================================
+   One-Bell AMRAP Builder · design tokens (v2, dark)
+   Reference: Bevel's design language: dark, calm, premium, data-forward.
+   Every colour, size, radius, space and timing in the app comes from here.
+   ========================================================================== */
+:root{
+  /* ---- Colour: layers (separate depth with surface colour, not shadows) ---- */
+  --bg:#1B1C20;                    /* app background, charcoal (not pure black) */
+  --surface:#2A2C33;               /* cards, sheets */
+  --surface-raised:#353842;        /* chips, buttons, inputs sitting on cards */
+  --surface-pressed:#3E414C;       /* pressed state: one step lighter */
+  --border:rgba(255,255,255,0.06); /* hairline dividers and card edges */
+
+  /* ---- Colour: text (contrast on --surface: text 13.9:1, secondary 5.3:1) ---- */
+  --text:#F5F5F7;
+  --text-secondary:#9A9CA5;
+  --text-tertiary:#5E6069;         /* below AA on surfaces: disabled states & decoration only, never for reading text */
+
+  /* ---- Colour: one brand accent ---- */
+  --accent:#2BD96B;                /* primary actions, selected muscles, progress */
+  --accent-ink:#06210F;            /* text on accent (13:1) */
+  --accent-glow:rgba(43,217,107,0.45);
+  --accent-soft:rgba(43,217,107,0.14);
+
+  /* ---- Colour: semantic ---- */
+  --warn:#F5A524;
+  --danger:#F2683C;
+  --info:#B8A9F5;
+
+  /* ---- Colour: body map ---- */
+  --map-body:#202127;              /* silhouette */
+  --map-muscle:#3A3C44;            /* unselected muscle */
+  --map-line:rgba(255,255,255,0.07);
+
+  /* ---- Type ---- */
+  --font:-apple-system,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",sans-serif;
+  --fs-13:13px; --fs-15:15px; --fs-17:17px; --fs-22:22px; --fs-28:28px; --fs-48:48px; --fs-72:72px;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600;
+
+  /* ---- Space ---- */
+  --s-4:4px; --s-8:8px; --s-12:12px; --s-16:16px; --s-24:24px; --s-32:32px; --s-48:48px;
+  --gutter:20px;                   /* screen side padding */
+
+  /* ---- Shape ---- */
+  --r-card:24px;
+  --r-pill:999px;
+  --icon-btn:44px;                 /* circular icon buttons; also min tap target */
+  --tap-big:64px;                  /* sweaty-hands targets (round +1) */
+
+  /* ---- Motion ---- */
+  --dur:200ms;
+  --ease:cubic-bezier(.2,.8,.2,1); /* ease-out */
+  --press-scale:.97;
+
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur:0ms; --press-scale:1; }
+}
