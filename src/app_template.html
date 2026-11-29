@@ -182,8 +182,10 @@ dialog.sheet[open]{animation:sheet-up 260ms var(--ease)}
 .pill.cat[data-cat="pull"]{color:var(--cat-pull)} .pill.cat[data-cat="arms"]{color:var(--cat-arms)} .pill.cat[data-cat="core"]{color:var(--cat-core)}
 .opt .pill.cat{background:var(--surface)}
 /* background image + glass layers */
-html{background:var(--bg-deep);min-height:100%}
-body{background:transparent}
+html{background:var(--bg-deep);height:auto;min-height:100%}
+/* iOS home-screen apps report the screen as shorter (by the status-bar height) until the page can scroll.
+   Making the page at least full height + that inset gives every screen the same, full-size viewport. */
+body{background:transparent;height:auto;min-height:calc(100vh + env(safe-area-inset-top));overscroll-behavior-y:none}
 .bgimg{position:fixed;left:-50px;right:-50px;top:-150px;bottom:-150px;z-index:-1;pointer-events:none;
   background:var(--bg-overlay),url("__BG__") center 150px / cover no-repeat,var(--bg-deep)}
 /* glass: top-level layers blur what's behind them */
